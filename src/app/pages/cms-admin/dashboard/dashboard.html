@@ -1,0 +1,189 @@
+<!-- ── Page Header ── -->
+<div class="db-header">
+  <div>
+    <div class="db-breadcrumb">
+      <span class="material-symbols-outlined">dashboard</span> Dashboard
+    </div>
+    <h1 class="db-title">Campaign Management</h1>
+    <p class="db-sub">Orchestrate your marketplace visual identity. Manage high-impact banners and featured product
+      placements from a single engineered interface.</p>
+  </div>
+  <div class="db-header-actions">
+    <div class="db-status-chip">
+      <span class="db-status-dot"></span> System Online
+    </div>
+    <a routerLink="/cms/admin/campaigns" class="db-primary-btn" id="btn-new-campaign">
+      <span class="material-symbols-outlined">add</span>
+      New Campaign
+    </a>
+  </div>
+</div>
+
+<!-- ── Real-time Notifications ── -->
+@if (realtimeNotifications.notifications().length > 0) {
+<div class="db-notifications">
+  @for (notification of realtimeNotifications.notifications(); track notification.id) {
+  <div class="db-notification db-notification-success">
+    <div class="db-notification-content">
+      <span class="material-symbols-outlined db-notification-icon">
+        check_circle
+      </span>
+      <span class="db-notification-message">{{ notification.message }}</span>
+      <button class="db-notification-close" (click)="dismissNotification(notification.id)">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+  </div>
+  }
+</div>
+}
+
+<!-- ── Metric Cards ── -->
+<div class="db-metrics">
+  <div class="db-metric-card">
+    <div class="db-metric-icon-wrap blue">
+      <span class="material-symbols-outlined">ads_click</span>
+    </div>
+    <div>
+      <div class="db-metric-value">248,590</div>
+      <div class="db-metric-label">Total Ad Clicks</div>
+    </div>
+    <div class="db-metric-delta up">↑ 12.4%</div>
+  </div>
+  <div class="db-metric-card">
+    <div class="db-metric-icon-wrap green">
+      <span class="material-symbols-outlined">trending_up</span>
+    </div>
+    <div>
+      <div class="db-metric-value">3.42%</div>
+      <div class="db-metric-label">Conversion Rate</div>
+    </div>
+    <div class="db-metric-delta up">↑ 0.8%</div>
+  </div>
+  <div class="db-metric-card">
+    <div class="db-metric-icon-wrap orange">
+      <span class="material-symbols-outlined">payments</span>
+    </div>
+    <div>
+      <div class="db-metric-value">$52.1k</div>
+      <div class="db-metric-label">Campaign Revenue</div>
+    </div>
+    <div class="db-metric-delta up">↑ 5.3%</div>
+  </div>
+  <div class="db-metric-card">
+    <div class="db-metric-icon-wrap purple">
+      <span class="material-symbols-outlined">image</span>
+    </div>
+    <div>
+      <div class="db-metric-value">{{ loading() ? '—' : bannerCount() }}</div>
+      <div class="db-metric-label">Active Banners</div>
+    </div>
+    <a routerLink="/cms/admin/campaigns" class="db-metric-delta link">Manage →</a>
+  </div>
+</div>
+
+<!-- ── Main Grid ── -->
+<div class="db-grid">
+
+  <!-- Active Banners Table -->
+  <div class="db-card db-card-wide">
+    <div class="db-card-header">
+      <h2 class="db-card-title">Active Banners &amp; Products</h2>
+      <a routerLink="/cms/admin/campaigns" class="db-card-action">View All</a>
+    </div>
+
+    @if (loading()) {
+    <div class="db-skel-list">
+      @for (i of skeletonRows; track i) {
+        <div class="db-skel"></div>
+      }
+    </div>
+    } @else if (banners().length === 0) {
+    <div class="db-empty">
+      <span class="material-symbols-outlined db-empty-icon">campaign</span>
+      <p>No campaigns running. <a routerLink="/cms/admin/campaigns">Create your first banner →</a></p>
+    </div>
+    } @else {
+    <div class="db-table-wrap">
+      <table class="db-table">
+        <thead>
+          <tr>
+            <th>Banner</th>
+            <th>Title</th>
+            <th>Order</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of banners().slice(0, 6); track b.id; let i = $index) {
+          <tr>
+            <td>
+              <div class="db-thumb-wrap">
+                <img [src]="getBannerImageUrl(b.id)" class="db-thumb" [alt]="b.altText || b.title"
+                  (error)="$any($event.target).style.display='none'" />
+              </div>
+            </td>
+            <td class="db-td-title">{{ b.title || 'Untitled Banner' }}</td>
+            <td class="db-td-mono">P{{ b.displayOrder ?? i + 1 }}</td>
+            <td>
+              <span class="db-badge" [class.active]="b.isActive !== false">
+                {{ b.isActive !== false ? 'Live' : 'Paused' }}
+              </span>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+  </div>
+
+  <!-- Right Column -->
+  <div class="db-right">
+    <!-- Configure Banner Card -->
+    <div class="db-card">
+      <div class="db-card-header">
+        <span class="material-symbols-outlined" style="color:#3b82f6;font-size:1.1rem">auto_awesome</span>
+        <h3 class="db-card-title">Configure Banner</h3>
+      </div>
+      <div class="db-configure-body">
+        <p class="db-configure-hint">RAW, PNG, or WEBP (Max 12MB)</p>
+        <a routerLink="/cms/admin/campaigns" class="db-configure-btn" id="btn-go-configure">
+          <span class="material-symbols-outlined">cloud_upload</span>
+          Upload Banner
+        </a>
+        <a routerLink="/cms/admin/media" class="db-configure-btn db-configure-btn-sec" id="btn-go-media">
+          <span class="material-symbols-outlined">perm_media</span>
+          Media Library
+        </a>
+        <blockquote class="db-quote">
+          "Performance is the baseline of precision. All assets are automatically optimized for edge delivery."
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="db-card">
+      <div class="db-card-header">
+        <h3 class="db-card-title">Quick Access</h3>
+      </div>
+      <div class="db-quick-links">
+        <a routerLink="/cms/admin/campaigns" class="db-quick-link" id="quick-campaigns">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Campaigns</span>
+          <span class="material-symbols-outlined db-quick-arrow">chevron_right</span>
+        </a>
+        <a routerLink="/cms/admin/products" class="db-quick-link" id="quick-inventory">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Inventory</span>
+          <span class="material-symbols-outlined db-quick-arrow">chevron_right</span>
+        </a>
+        <a routerLink="/cms/admin/media" class="db-quick-link" id="quick-media">
+          <span class="material-symbols-outlined">analytics</span>
+          <span>Analytics</span>
+          <span class="material-symbols-outlined db-quick-arrow">chevron_right</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

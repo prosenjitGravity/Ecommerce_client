@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WMS Architectural Ledger - Warehouse Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#bdd9e6",
+                    "secondary": "#49636f",
+                    "primary-fixed-dim": "#bbd6ff",
+                    "surface-container-highest": "#d9e4ea",
+                    "primary-dim": "#145490",
+                    "primary-fixed": "#d3e4ff",
+                    "surface-bright": "#f8f9fb",
+                    "outline-variant": "#a9b4b9",
+                    "secondary-container": "#cbe7f5",
+                    "surface-dim": "#cfdce3",
+                    "on-tertiary-fixed-variant": "#555873",
+                    "on-tertiary-container": "#4c4e69",
+                    "on-primary-container": "#135390",
+                    "tertiary": "#5b5d78",
+                    "surface-container-low": "#f0f4f7",
+                    "on-primary-fixed-variant": "#235d9a",
+                    "surface": "#f8f9fb",
+                    "on-error": "#fff7f6",
+                    "inverse-on-surface": "#9a9d9f",
+                    "secondary-dim": "#3d5762",
+                    "on-surface-variant": "#566166",
+                    "on-primary": "#f6f7ff",
+                    "tertiary-dim": "#4f516c",
+                    "on-tertiary-fixed": "#393c55",
+                    "tertiary-fixed-dim": "#cecfef",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e1e9ee",
+                    "on-tertiary": "#fbf8ff",
+                    "tertiary-fixed": "#dcddfe",
+                    "on-secondary-fixed-variant": "#455f6b",
+                    "surface-variant": "#d9e4ea",
+                    "tertiary-container": "#dcddfe",
+                    "inverse-surface": "#0b0f10",
+                    "surface-container": "#e8eff3",
+                    "on-error-container": "#752121",
+                    "background": "#f8f9fb",
+                    "surface-tint": "#27609d",
+                    "primary": "#27609d",
+                    "on-primary-fixed": "#004075",
+                    "on-surface": "#2a3439",
+                    "on-secondary-fixed": "#29434e",
+                    "error-dim": "#4e0309",
+                    "inverse-primary": "#89bcff",
+                    "error": "#9f403d",
+                    "primary-container": "#d3e4ff",
+                    "outline": "#717c82",
+                    "on-secondary": "#f2faff",
+                    "on-secondary-container": "#3c5561",
+                    "on-background": "#2a3439",
+                    "secondary-fixed": "#cbe7f5",
+                    "error-container": "#fe8983"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #27609d 0%, #145490 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col p-4 border-r-0 z-50">
+<div class="mb-10 px-4">
+<span class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">Architect Ledger</span>
+<p class="text-xs text-on-surface-variant font-medium opacity-70">Facility WH-04</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-300 font-bold bg-white dark:bg-slate-800 rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-medium">Shipments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="input">input</span>
+<span class="font-medium">Inbound</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen relative">
+<!-- Top Navigation -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 py-4 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-blue-900 dark:text-blue-100 brand-font tracking-tight">WMS Architectural Ledger</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 text-sm font-medium transition-all" href="#">Global View</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 text-sm font-medium transition-all" href="#">Metrics</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-600 text-sm font-medium transition-all" href="#">Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2 mr-4">
+<button class="p-2 text-slate-500 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</div>
+<button class="px-5 py-2 text-sm font-semibold bg-surface-container-high text-on-primary-container rounded-xl hover:bg-surface-container-highest transition-colors">Export</button>
+<button class="px-5 py-2 text-sm font-semibold text-white bg-primary-gradient rounded-xl shadow-md hover:opacity-90 transition-opacity">New Order</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest border-2 border-white shadow-sm">
+<img alt="Warehouse Manager Profile" data-alt="professional male warehouse manager portrait with glasses and neutral background, sharp focus, clean corporate photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH9xV-jl-ObE8J3qM_eoS0RQoALL3jZD2LM5-X-naKw09yZHfoUDSY6cz4TgirQrB7v6Lg7K48GxJ8ILD6bQBo_QFsudu5lCw6CUWFHhBlOr_wTrpcJj5ywRFidruIgCezeYFanKODKyRLLPpuyitNvccxujQL3DDYlzedy2Jlj1zOw3oCJ4JMx-LIuDpEIgbyd6hcmgQT_xIlEIy6BU8BROmbLL9f6FSYM_PlwW53EA2x4pwjTxIKVL1H20NYqlyoutIY2sruxnQq"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="pt-24 pb-12 px-12 max-w-6xl mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
+<span class="hover:text-primary cursor-pointer">Inventory</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="hover:text-primary cursor-pointer">Facilities</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="font-semibold text-on-surface">Add/Edit Warehouse</span>
+</nav>
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<!-- Form Section (Bento Inspired Layout) -->
+<div class="w-full md:w-2/3 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="mb-8">
+<h1 class="text-3xl font-black text-on-surface brand-font tracking-tight">Warehouse Configuration</h1>
+<p class="text-on-surface-variant mt-1 text-sm leading-relaxed">Define the operational parameters for your storage facility. Required fields are marked with an asterisk (*).</p>
+</div>
+<form class="space-y-8">
+<!-- Basic Information Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Warehouse Name *</label>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-help" title="Enter a descriptive name for the facility">info</span>
+</div>
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface placeholder:text-outline-variant font-medium transition-all" required="" type="text" value="East-Coast Distribution Hub"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold text-error uppercase tracking-wider">Facility Code *</label>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-help" title="A unique identifier for internal logistics tracking">fingerprint</span>
+</div>
+<input class="w-full px-4 py-3 bg-error-container/10 border-2 border-error/20 rounded-lg focus:ring-2 focus:ring-error/40 text-error font-medium transition-all" required="" type="text" value="WH-04"/>
+<p class="text-[11px] text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">error</span> This code is already assigned to 'Jersey Depot'
+                                    </p>
+</div>
+</div>
+<!-- Location & Status Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Operational Location *</label>
+<div class="relative">
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium transition-all" placeholder="1248 Logistics Way, Secaucus, NJ" required="" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-outline text-lg">location_on</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Operational Status</label>
+<select class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium transition-all appearance-none">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+<option value="maintenance">Under Maintenance</option>
+</select>
+</div>
+</div>
+<!-- Metrics & Manager Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Storage Capacity (Units)</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium transition-all" type="number" value="450000"/>
+<span class="absolute right-4 top-3 text-xs text-on-surface-variant font-bold">m³</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Primary Facility Manager</label>
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium transition-all" placeholder="e.g. Sarah Jenkins" type="text"/>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-4 pt-6">
+<button class="px-8 py-3 text-sm font-bold text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" type="button">Cancel</button>
+<button class="px-10 py-3 text-sm font-bold text-white bg-slate-400 rounded-xl cursor-not-allowed shadow-none" disabled="" type="submit">Save Changes</button>
+</div>
+</form>
+</div>
+<!-- Auxiliary Information Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined text-2xl">history</span>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Last Modified</p>
+<p class="text-sm font-bold text-on-surface">Oct 24, 2023 · 14:32 PM</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Audit Trail</p>
+<p class="text-sm font-bold text-on-surface">Compliance Verified</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Preview / Context Panel -->
+<div class="w-full md:w-1/3 space-y-6">
+<!-- Map Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="h-48 w-full relative">
+<img class="w-full h-full object-cover grayscale" data-alt="minimalist architectural map view of suburban industrial park with clean lines and soft grey tones" data-location="Secaucus, NJ" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKNcmKz1LeFadkANgSQL-_BB0z7-nUdPkgDWiwXfon1wsi-LB1XZvJCMtaOm8rPL8Zn8T6Fo-5PQECi5kn8668Uy94L8kFLvhIq2_sQXZkOukgTBxNJ9lngMDy9Akb1B0XHJCaEiPsRQkKyNUij2OkdmpYQbHxijItHRg74-o-Mq5v7CSe5rnuehXlTcqaSmFxpGcIPX64mOkZgOdDkOeGETWR3ewe9Cq_ah-7S_NwyKtVmjxqnNGTvfShRbELsxfFCIs_ZSJ63yHq"/>
+<div class="absolute inset-0 bg-blue-900/20 mix-blend-overlay"></div>
+<div class="absolute top-4 left-4 glass-panel px-3 py-1.5 rounded-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface">Live Coordinates</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-bold text-lg brand-font text-on-surface">Location Verification</h3>
+<p class="text-sm text-on-surface-variant mt-2 leading-relaxed">Positioning data suggests this facility is within the 'North-East Logistics Corridor'. Tax incentives may apply for this region.</p>
+</div>
+</div>
+<!-- Legend / Guidance Card -->
+<div class="bg-secondary-container rounded-xl p-6">
+<h3 class="font-bold text-sm uppercase tracking-widest text-on-secondary-container mb-4">Ledger Guidelines</h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl">rule</span>
+<p class="text-xs text-on-secondary-container leading-normal">Codes must be alphanumeric and exactly 5 characters to maintain manifest alignment.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl">monitor_weight</span>
+<p class="text-xs text-on-secondary-container leading-normal">Capacity metrics are utilized for the 'Real-time Balancing' algorithm in the main dashboard.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast (Success State) -->
+<div class="fixed bottom-8 right-8 z-[100] flex items-center gap-4 bg-white dark:bg-slate-900 px-6 py-4 rounded-xl shadow-[0_12px_32px_rgba(42,52,57,0.12)] border-l-4 border-emerald-500 transform transition-all">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Data Synced</p>
+<p class="text-xs text-on-surface-variant">WH-04 configuration has been staged for production.</p>
+</div>
+<button class="ml-4 p-1 hover:bg-surface-container rounded-full text-outline">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</main>
+</body></html>

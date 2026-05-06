@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Precision Curator | Retail Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .tonal-transition {
+            transition: background-color 0.3s ease;
+        }
+        .glass-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .editorial-shadow {
+            box-shadow: 0px 20px 40px rgba(25, 27, 36, 0.06);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-background": "#191b24",
+                "on-surface-variant": "#434655",
+                "tertiary-fixed-dim": "#bbc7db",
+                "on-secondary-fixed": "#2c1600",
+                "on-tertiary-fixed-variant": "#3c4858",
+                "on-error": "#ffffff",
+                "surface-container": "#ededf9",
+                "secondary": "#8a5100",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#693c00",
+                "on-primary-container": "#d9e0ff",
+                "error": "#ba1a1a",
+                "on-error-container": "#93000a",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed": "#d7e3f7",
+                "tertiary": "#404c5c",
+                "secondary-fixed-dim": "#ffb86f",
+                "inverse-primary": "#b4c5ff",
+                "background": "#faf8ff",
+                "on-primary-fixed": "#00174b",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#0042b3",
+                "on-tertiary-fixed": "#101c2b",
+                "inverse-surface": "#2e3039",
+                "surface-container-high": "#e7e7f3",
+                "secondary-fixed": "#ffdcbd",
+                "outline-variant": "#c3c6d8",
+                "primary-fixed": "#dbe1ff",
+                "on-secondary-container": "#643900",
+                "surface-dim": "#d9d9e5",
+                "on-tertiary-container": "#d4e1f5",
+                "outline": "#737687",
+                "primary-fixed-dim": "#b4c5ff",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f2f3ff",
+                "inverse-on-surface": "#f0f0fc",
+                "primary-container": "#0057e7",
+                "on-surface": "#191b24",
+                "surface-variant": "#e1e1ee",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#e1e1ee",
+                "surface": "#faf8ff",
+                "tertiary-container": "#586475",
+                "surface-tint": "#0052dc",
+                "secondary-container": "#fe9800",
+                "surface-bright": "#faf8ff",
+                "on-primary-fixed-variant": "#003da9"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/85 backdrop-blur-md shadow-sm flex justify-between items-center px-6 py-3 max-w-full font-inter tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-slate-900">The Precision Curator</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-blue-700 font-semibold border-b-2 border-blue-700 pb-1" href="#">Shop</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors" href="#">Categories</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors" href="#">Deals</a>
+<a class="text-slate-600 hover:text-slate-900 transition-colors" href="#">Admin</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search precision inventory..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-on-surface-variant text-sm">search</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-200/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-700">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-slate-200/50 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-700">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Banner Carousel (Architectural Layout) -->
+<section class="relative w-full h-[716px] min-h-[500px] bg-surface-container-low overflow-hidden">
+<div class="absolute inset-0 flex items-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-90" data-alt="Modern minimalist workspace with premium aluminum laptops and sleek desk accessories in bright morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCybNA-KLMzNj26U5XulpxkzYtSuptkvhDS6H-WNc91D9HZ0Wq8trSmXXGkrk1H9fbQ-7WitE8xH-kC8Gjnjh0yx_JQU2kqV2oZDVdIZeS6rJVWtHzSxEBNBG8uVJnfXq4mdh2iXjp-OAZreXRzxnbeOPZb2C5TYHWyhTUc0bXZK0Bj34OiXO8mAgNU4Zm4pnKwOX-k-LScgifLkUqB1or2gK8oN_Q5szDPAXFozZQkHJ_6L4DQF4oCFW5V2LRXgLYpFoh1XVhkJ0U"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+<div class="container mx-auto px-8 relative z-10">
+<div class="max-w-2xl">
+<span class="text-secondary font-label uppercase tracking-widest text-sm font-bold block mb-4">Summer Technical Series</span>
+<h1 class="text-6xl font-black tracking-tighter text-on-surface leading-[0.9] mb-6">THE BIG <br/> BILLION DAYS</h1>
+<p class="text-lg text-on-surface-variant mb-8 font-medium max-w-md">Precision-engineered electronics and curated lifestyles at high-performance prices.</p>
+<div class="flex gap-4">
+<button class="px-8 py-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold shadow-lg hover:brightness-110 transition-all active:scale-98">
+                                Explore The Drop
+                            </button>
+<button class="px-8 py-4 rounded-xl bg-surface-container-lowest text-primary font-bold shadow-sm hover:bg-surface-bright transition-all active:scale-98">
+                                View Categories
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Carousel Nav -->
+<div class="absolute bottom-10 right-10 flex gap-2">
+<div class="w-12 h-1 bg-primary rounded-full"></div>
+<div class="w-12 h-1 bg-outline-variant rounded-full"></div>
+<div class="w-12 h-1 bg-outline-variant rounded-full"></div>
+</div>
+</section>
+<!-- Product Banners: New Launches -->
+<section class="py-20 bg-background overflow-hidden">
+<div class="container mx-auto px-8">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-3xl font-black tracking-tighter mb-2">PRECISION LAUNCHES</h2>
+<div class="h-1 w-20 bg-secondary rounded-full"></div>
+</div>
+<a class="text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all" href="#">
+                        View All <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Asymmetric Banner 1 -->
+<div class="relative group h-[400px] rounded-xl overflow-hidden bg-surface-container-high flex items-center p-12">
+<div class="relative z-10 w-1/2">
+<h3 class="text-2xl font-bold mb-4">Quantum Audio Pro</h3>
+<p class="text-on-surface-variant mb-6">Experience zero-latency fidelity with the new titanium series.</p>
+<span class="inline-block px-4 py-2 bg-on-background text-background font-bold text-xs rounded-lg uppercase tracking-widest">Pre-Order Now</span>
+</div>
+<img class="absolute top-0 -right-20 w-3/4 h-full object-cover transform transition-transform duration-700 group-hover:scale-105 group-hover:-translate-x-4" data-alt="Sleek black studio headphones on a textured gray background with dramatic spotlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRNpuYzaOEaZJywGjdWg3yeDdh1uXJtiCigjapEAe7C4X4XguXF3mMMRflwUv1LSGKmpTgwOP_2GZmM07KH0Ph_WGnjOR1YrnZNG0iT1--Jd69YQQdNT19AXOxi4hu-F_B32hZKXQ7MQcehp4KQCQyPD56M4u_dKtV7Q2Wsn6TVrU9I5m4_Mi3bCXRhphXsI96NTned5iBajlzF0S64kJcty5hx14ScNRS_G1jgfHa8OiDi7iw74a177FmFs7T5YFEWEJaDWHMnoI"/>
+</div>
+<!-- Asymmetric Banner 2 -->
+<div class="relative group h-[400px] rounded-xl overflow-hidden bg-surface-container-low flex items-center p-12">
+<div class="relative z-10 w-1/2">
+<h3 class="text-2xl font-bold mb-4">Lumina Watch 4</h3>
+<p class="text-on-surface-variant mb-6">Bio-metric precision in a sapphire casing. Redefining health.</p>
+<span class="inline-block px-4 py-2 bg-secondary-container text-on-secondary-container font-bold text-xs rounded-lg uppercase tracking-widest">New Arrival</span>
+</div>
+<img class="absolute top-0 -right-20 w-3/4 h-full object-cover transform transition-transform duration-700 group-hover:scale-105 group-hover:-translate-x-4" data-alt="Minimalist white luxury wristwatch on a white reflective surface with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBizn55uqO_wy1BXSXUBnObzVRKb6oU1YYllKfjNjf5CMcTcXhh_Uo0m_sm7bxbPodS-Hi_RHs_-Yb9N5TmrHpEtxKfRKn-xsIAkvuoqUNYBmh8tk50mTKIG9rHIXFsOC-lz9Orj-HJZIsLRzgblGAZcXs2cg64sbcadX-SryPmQXZ21zwh-ITcL_E3Fb6qWKzscbMr6Ht_MvD4zcxvC74J4BKe-q9WiWvZkPvd9QaYx_rTNd04RzQzORD2G4HH4lf3SQqVdq7UtSY"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Offer Banners: Festive Sales (Bento Style) -->
+<section class="py-20 bg-surface-container-low">
+<div class="container mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-[600px]">
+<div class="md:col-span-2 md:row-span-2 relative rounded-xl overflow-hidden bg-primary-container text-on-primary-container p-10 group">
+<div class="relative z-10">
+<span class="text-on-primary-container font-bold text-xs uppercase tracking-widest bg-on-primary-container/20 px-3 py-1 rounded-full">Limited Season</span>
+<h3 class="text-5xl font-black mt-6 mb-4 leading-tight">UP TO <br/> 40% OFF</h3>
+<p class="text-on-primary-container/80 text-lg font-medium mb-8">On all curated high-performance workstations.</p>
+<button class="px-8 py-3 bg-on-primary-container text-primary-container font-bold rounded-lg hover:bg-background transition-colors">Shop the Sale</button>
+</div>
+<div class="absolute bottom-0 right-0 w-2/3 h-2/3 translate-x-10 translate-y-10 group-hover:translate-x-5 transition-transform duration-500">
+<img class="w-full h-full object-cover rounded-tl-3xl shadow-2xl" data-alt="Modern high-end laptop with abstract geometric wallpaper in a brightly lit studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDaW-3mZAZctagitfrhmQ1Mv5gxDW-j9sfp7XGujwzEhTMNDOEgJUY3mR_CAwD7PSA9FoBbFiGFqbkRu7YZrxeHfEK-NSR6gIOQGBVxM1dPqQjvTORH3Khc26hP8JiUkhKPQJ6ojnKCLk1S77RPw6Maj-Kk9Vg8-ED7KEChyhJzDPXyjvymwvkENVSIgj67aCsdvRNG9Btxp2ZfQU9PJMLEzx__cKTrUvG8coYYHzmtV452GC0opCcE-gon9qyPw0gMkMCXVVrPbw"/>
+</div>
+</div>
+<div class="md:col-span-2 relative rounded-xl overflow-hidden bg-secondary-container text-on-secondary-container p-8 flex justify-between items-center">
+<div class="w-1/2">
+<h4 class="text-2xl font-bold mb-2">Bundle &amp; Save</h4>
+<p class="font-medium opacity-90">Pair any Curated Tech with accessories for an extra 15% off.</p>
+</div>
+<div class="w-1/3 aspect-square bg-on-secondary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl">inventory_2</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden bg-surface-container-highest p-8 group">
+<h4 class="text-xl font-bold mb-2">Free Delivery</h4>
+<p class="text-sm text-on-surface-variant">On all orders above $499 for Precision Members.</p>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-5 group-hover:scale-110 transition-transform">local_shipping</span>
+</div>
+<div class="relative rounded-xl overflow-hidden bg-tertiary-container text-on-tertiary-container p-8 group">
+<h4 class="text-xl font-bold mb-2">Buyback Program</h4>
+<p class="text-sm opacity-80">Get top value for your vintage precision gear.</p>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 group-hover:scale-110 transition-transform">refresh</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products Grid -->
+<section class="py-24 bg-background">
+<div class="container mx-auto px-8">
+<div class="flex items-center gap-4 mb-12">
+<h2 class="text-3xl font-black tracking-tighter">FEATURED INVENTORY</h2>
+<div class="flex-grow h-[1px] bg-outline-variant"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="group flex flex-col cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-lowest rounded-xl overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105" data-alt="Retro-style professional instant camera with leather grip on a minimal beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo9C349mMVOIHKYGVqK8YnhoZclnfQfbX-pmrWWhWZnarswb-VU2cOPFf9rXcSHANjHfmcaIkJQovPG_-p030OAgfT0YljKCryAFeeFsIxd2n1DDg6J3n7QxpBoJlwWR0yHra6IOrycadYp4S7wn-G0CHp94JfbWHeYaBIoxZ_12luX11-dPAn348Phu7g3OrlWE2amMKBG2DpeRb4xbNI1x5maCKWuAjt9tbVQFKPu73m1xyIpIPAAWRbkJkgUlnth2_zOQpTtUI"/>
+<div class="absolute top-4 right-4 bg-background px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter shadow-sm">Bestseller</div>
+<button class="absolute bottom-4 left-4 right-4 bg-on-background/90 text-background py-3 rounded-lg font-bold translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm">Quick Add</button>
+</div>
+<h3 class="text-lg font-bold text-on-surface">Curated Prime Camera</h3>
+<p class="text-on-surface-variant text-sm mb-3">Vintage Optics Series</p>
+<div class="flex items-baseline gap-2">
+<span class="text-primary font-bold text-lg">$299.00</span>
+<span class="text-outline text-sm line-through">$349.00</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-lowest rounded-xl overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105" data-alt="Minimalist white smartwatch with detailed interface on a soft pastel background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFV8Aw590Sjr0ClT57sQWx3pOLfWWNSVGiknbNpBrqd-7Lb26hJrMULyWWW8OctFRYykovznGJYd0zg1hnxBh4mlDS-pwKgrDSNIDTtYJiHz9EiAyte4YyfUQYA_iHY22Fy0APaGyfW48DPyBt3ZyabL4k5T3zGrIkT71yWjv-aQvYu-auefmxdE6ti2oM8RU8txUHAj-ptCEsFRIvKhdik1GSL011qmVEHy2mrQ-7nmptirArmWiru1LLlUA__vxwbDGIoWae6YM"/>
+<button class="absolute bottom-4 left-4 right-4 bg-on-background/90 text-background py-3 rounded-lg font-bold translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm">Quick Add</button>
+</div>
+<h3 class="text-lg font-bold text-on-surface">Nexus Wrist OS</h3>
+<p class="text-on-surface-variant text-sm mb-3">Bio-Tracking V2</p>
+<div class="flex items-baseline gap-2">
+<span class="text-primary font-bold text-lg">$189.00</span>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-lowest rounded-xl overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105" data-alt="Professional grade studio headphones with brushed metal finishes on dark granite surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF8htyMdYkvYQPfg8IU3LA28Lf4oU33TDv_UZoQ60Yrq2mDAhDz1olwKGWCKrOqTsLjpJUHrgNq5a02LHtHo210PBnfbMix4gH4FAH7s67SAtdhvhVbv2whwXo13a6PKyHkCxoj_blK-mkKGVvsePFcz9OWEvVYXJIjRyj5rHs-jHjS7yWVCldlLhzTkulw48g5e7PRtQiNJdCEm68kJL4twYe8U6pvPtAxtX2_tZjk9uNrqiazRqVLOJ4_TPLAXhi1tch9zGewwg"/>
+<div class="absolute top-4 right-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter shadow-sm">Save 20%</div>
+<button class="absolute bottom-4 left-4 right-4 bg-on-background/90 text-background py-3 rounded-lg font-bold translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm">Quick Add</button>
+</div>
+<h3 class="text-lg font-bold text-on-surface">Precision Audio 400</h3>
+<p class="text-on-surface-variant text-sm mb-3">Noise Cancellation Suite</p>
+<div class="flex items-baseline gap-2">
+<span class="text-primary font-bold text-lg">$420.00</span>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col cursor-pointer">
+<div class="aspect-[4/5] bg-surface-container-lowest rounded-xl overflow-hidden relative mb-6">
+<img class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105" data-alt="Close up of a premium mechanical keyboard with backlit keys in a dark, tech-focused setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt1mLsOn6euk_VP1XdLPCt0BLEJj9hHSopKf1hnTFf1iXB0XwU8ERSx2XA3QlCxZ23qlCqcuMkfMrz-5Lc_CPB6ycivpDmUU71dKE9pKq3ABU1_njkw_kne2OMToFsPiFGhtlKDS_y4HNH-WpKuvKGWc6XfxqJTVvdyMM3OAseMcmO7ZTc0F0mjL9JbkR5hcQZKjeRvi4Xjx37y88EY52vxr8LvuQvu_v_t2ovJ-XZqswjHgB_K_V71NGDqIM-URxz0Zmq-FAGYMk"/>
+<button class="absolute bottom-4 left-4 right-4 bg-on-background/90 text-background py-3 rounded-lg font-bold translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-sm">Quick Add</button>
+</div>
+<h3 class="text-lg font-bold text-on-surface">Tactile Command</h3>
+<p class="text-on-surface-variant text-sm mb-3">Mechanical Switch Series</p>
+<div class="flex items-baseline gap-2">
+<span class="text-primary font-bold text-lg">$145.00</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 bg-slate-50 flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full font-inter text-xs uppercase tracking-widest">
+<div class="mb-8 md:mb-0">
+<span class="font-bold text-slate-900 text-lg tracking-tighter block mb-2">The Precision Curator</span>
+<p class="text-slate-500 normal-case tracking-normal max-w-xs">Curating high-performance retail experiences with architectural intent.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 mb-8 md:mb-0">
+<a class="text-slate-500 opacity-70 hover:opacity-100 hover:text-blue-600 transition-all duration-300" href="#">Privacy Policy</a>
+<a class="text-slate-500 opacity-70 hover:opacity-100 hover:text-blue-600 transition-all duration-300" href="#">Terms of Service</a>
+<a class="text-slate-500 opacity-70 hover:opacity-100 hover:text-blue-600 transition-all duration-300" href="#">Shipping Info</a>
+<a class="text-slate-500 opacity-70 hover:opacity-100 hover:text-blue-600 transition-all duration-300" href="#">Contact Support</a>
+</div>
+<div class="text-slate-500 opacity-70">
+            © 2024 The Precision Curator. Engineered for Performance.
+        </div>
+</footer>
+</body></html>

@@ -1,0 +1,167 @@
+<!-- Page Header -->
+<div class="cp-header">
+  <div>
+    <h2 class="cp-title">Campaign Management</h2>
+    <p class="cp-sub">Optimize and schedule store banners and high-priority product placements.</p>
+  </div>
+  <div class="cp-status">
+    <span class="cp-dot"></span> Live
+  </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="cp-stats">
+  @for (s of stats; track s.label) {
+  <div class="cp-stat-card" [class]="s.color">
+    <span class="material-symbols-outlined cp-stat-icon">{{ s.icon }}</span>
+    <div class="cp-stat-value">{{ s.value }}</div>
+    <div class="cp-stat-label">{{ s.label }}</div>
+  </div>
+  }
+</div>
+
+<!-- Alert Messages -->
+@if (successMsg()) {
+<div class="cp-alert cp-alert-success" role="alert">
+  <span class="material-symbols-outlined">check_circle</span>
+  {{ successMsg() }}
+</div>
+}
+@if (errorMsg()) {
+<div class="cp-alert cp-alert-error" role="alert">
+  <span class="material-symbols-outlined">error</span>
+  {{ errorMsg() }}
+</div>
+}
+
+<!-- Main Grid -->
+<div class="cp-grid">
+
+  <!-- Left: Banner List -->
+  <div class="cp-panel">
+    <div class="cp-panel-header">
+      <h3 class="cp-panel-title">Active Banners &amp; Products</h3>
+      <button class="cp-link-btn" (click)="loadBanners()" id="btn-refresh-campaigns">
+        <span class="material-symbols-outlined" [class.cp-spin]="loadingBanners()">refresh</span>
+        Refresh
+      </button>
+    </div>
+
+    @if (loadingBanners()) {
+    <div class="cp-loading">
+      <div class="cp-skeleton" *ngFor="let i of [1,2,3]"></div>
+    </div>
+    } @else if (banners().length === 0) {
+    <div class="cp-empty">
+      <span class="material-symbols-outlined cp-empty-icon">image_not_supported</span>
+      <p>No banners published yet.</p>
+    </div>
+    } @else {
+    <div class="cp-banner-list">
+      @for (banner of banners(); track banner.id; let i = $index) {
+      <div class="cp-banner-row">
+        <div class="cp-banner-img-wrap">
+          <img [src]="getBannerImageUrl(banner.id)" class="cp-banner-img"
+            [attr.alt]="(banner.altText?.trim() || banner.title?.trim() || 'Promotional banner image')"
+            [attr.title]="(banner.altText?.trim() || banner.title?.trim() || 'Promotional banner image')"
+            (error)="$any($event.target).src = ''" />
+        </div>
+        <div class="cp-banner-info">
+          <div class="cp-banner-name">{{ banner.title || 'Untitled Banner' }}</div>
+          <div class="cp-banner-meta">
+            <span>Order: {{ banner.displayOrder ?? i + 1 }}</span>
+            <span class="cp-sep">·</span>
+            <span class="cp-badge" [class.active]="banner.isActive !== false">
+              {{ banner.isActive !== false ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+        </div>
+        <div class="cp-banner-actions">
+          <button class="cp-icon-action" [title]="banner.isActive !== false ? 'Deactivate' : 'Activate'"
+            (click)="toggleActive(banner, $event)">
+            <span class="material-symbols-outlined">
+              {{ banner.isActive !== false ? 'toggle_on' : 'toggle_off' }}
+            </span>
+          </button>
+          <button class="cp-icon-action cp-delete" (click)="deleteBanner(banner.id, $event)" title="Delete">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Right: Upload Form -->
+  <div class="cp-panel cp-upload-panel">
+    <div class="cp-panel-header">
+      <span class="material-symbols-outlined" style="color:#0042b3">settings_input_component</span>
+      <h3 class="cp-panel-title">Configure Banner</h3>
+    </div>
+
+    <!-- Drop Zone -->
+    <div class="cp-dropzone" [class.cp-dropzone-over]="dragOver()" [class.cp-dropzone-filled]="previewUrl"
+      (click)="triggerFilePick()" (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)"
+      id="campaigns-dropzone">
+      @if (previewUrl) {
+      <img [src]="previewUrl" class="cp-preview" alt="Preview" />
+      <div class="cp-preview-overlay">
+        <span class="material-symbols-outlined">edit</span>
+        Change
+      </div>
+      } @else {
+      <span class="material-symbols-outlined cp-drop-icon">cloud_upload</span>
+      <p class="cp-drop-text">Drag &amp; drop image or <span class="cp-browse">browse</span></p>
+      <p class="cp-drop-hint">JPG, PNG, WEBP (Max 5MB)</p>
+      }
+      <input #fileInputRef type="file" accept="image/*" class="cp-hidden-input" (change)="onFileChange($event)"
+        id="campaign-file-input" />
+    </div>
+
+    <!-- Fields -->
+    <div class="cp-field-group">
+      <label class="cp-label" for="cp-title">Title <span class="cp-req">*</span></label>
+      <input id="cp-title" type="text" class="cp-input" placeholder="e.g. Summer Sale 2026" [(ngModel)]="formTitle" />
+    </div>
+
+    <div class="cp-field-group">
+      <label class="cp-label" for="cp-alt">Alt Text</label>
+      <input id="cp-alt" type="text" class="cp-input" placeholder="e.g. Homepage hero banner"
+        [(ngModel)]="formAltText" />
+    </div>
+
+    <div class="cp-row-fields">
+      <div class="cp-field-group">
+        <label class="cp-label" for="cp-order">Display Order</label>
+        <input id="cp-order" type="number" class="cp-input" min="1" [(ngModel)]="formDisplayOrder" />
+      </div>
+      <div class="cp-field-group">
+        <label class="cp-label">Is Active</label>
+        <div class="cp-toggle-wrap">
+          <button type="button" class="cp-toggle" [class.cp-toggle-on]="formIsActive"
+            (click)="formIsActive = !formIsActive" id="toggle-isActive">
+            <span class="cp-toggle-knob"></span>
+          </button>
+          <span class="cp-toggle-label">{{ formIsActive ? 'Active' : 'Inactive' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="cp-upload-btn" [class.cp-loading-btn]="uploading()" [disabled]="uploading()" (click)="uploadBanner()"
+      id="btn-publish-campaign">
+      @if (uploading()) {
+      <span class="cp-spinner"></span> Publishing…
+      } @else {
+      <span class="material-symbols-outlined">publish</span> Publish Campaign
+      }
+    </button>
+
+    <div class="cp-tip-box">
+      <span class="material-symbols-outlined cp-tip-icon">lightbulb</span>
+      <p class="cp-tip-text"><strong>Optimization Tip:</strong> Banners with lifestyle photography have 3× higher
+        engagement than flat renders.</p>
+    </div>
+  </div>
+
+</div>

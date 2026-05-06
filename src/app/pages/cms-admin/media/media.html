@@ -1,0 +1,183 @@
+<!-- Page Header -->
+<div class="ml-header">
+  <div>
+    <h2 class="ml-title">Media Library</h2>
+    <p class="ml-sub">Deploy and manage your storefront's visual assets — banners, product images, icons.</p>
+  </div>
+  <button class="ml-upload-trigger-btn" (click)="triggerFilePick()" id="btn-deploy-asset">
+    <span class="material-symbols-outlined">cloud_upload</span>
+    Deploy New Asset
+  </button>
+</div>
+
+<!-- Alerts -->
+@if (successMsg()) {
+<div class="ml-alert ml-alert-success">
+  <span class="material-symbols-outlined">check_circle</span> {{ successMsg() }}
+</div>
+}
+@if (errorMsg()) {
+<div class="ml-alert ml-alert-error">
+  <span class="material-symbols-outlined">error</span> {{ errorMsg() }}
+</div>
+}
+
+<!-- Upload Zone (collapsible by presence of file) -->
+<div class="ml-upload-section">
+  <div class="ml-section-label">Deploy New Visuals</div>
+  <div class="ml-dropzone" [class.ml-dz-over]="dragOver()" [class.ml-dz-filled]="previewUrl" (click)="triggerFilePick()"
+    (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)" id="media-dropzone">
+    @if (previewUrl) {
+    <img [src]="previewUrl" class="ml-dz-preview" alt="Preview" />
+    <div class="ml-dz-overlay">
+      <span class="material-symbols-outlined">edit</span>
+      Change File
+    </div>
+    } @else {
+    <span class="material-symbols-outlined ml-dz-icon">perm_media</span>
+    <p class="ml-dz-text">Drag and drop assets here, or click to browse local storage.</p>
+    <p class="ml-dz-hint">Supported formats: WEBP, PNG, SVG · Max 12MB</p>
+    }
+    <input #fileRef type="file" accept="image/*" class="ml-hidden" (change)="onFileChange($event)"
+      id="media-file-input" />
+  </div>
+
+  @if (selectedFile) {
+  <div class="ml-upload-fields">
+    <div class="ml-field-row">
+      <div class="ml-field-group">
+        <label class="ml-label" for="ml-title">Title <span class="ml-req">*</span></label>
+        <input id="ml-title" type="text" class="ml-input" placeholder="e.g. Hero Banner v2" [(ngModel)]="formTitle"
+          name="formTitle" />
+      </div>
+      <div class="ml-field-group">
+        <label class="ml-label" for="ml-alt">Alt Text</label>
+        <input id="ml-alt" type="text" class="ml-input" placeholder="Describe for accessibility"
+          [(ngModel)]="formAltText" name="formAltText" />
+      </div>
+      <div class="ml-field-group ml-field-sm">
+        <label class="ml-label" for="ml-order">Order</label>
+        <input id="ml-order" type="number" class="ml-input" min="1" [(ngModel)]="formDisplayOrder"
+          name="formDisplayOrder" />
+      </div>
+    </div>
+    <button class="ml-deploy-btn" [disabled]="uploading()" (click)="upload()" id="btn-confirm-deploy">
+      @if (uploading()) {
+      <span class="ml-spinner"></span> Uploading…
+      } @else {
+      <span class="material-symbols-outlined">save</span> Save to Library
+      }
+    </button>
+  </div>
+  }
+</div>
+
+<!-- Main Library Grid -->
+<div class="ml-grid">
+
+  <!-- Asset List -->
+  <div class="ml-asset-panel">
+    <div class="ml-asset-header">
+      <span class="ml-asset-count">
+        Global Assets
+        <span class="ml-count-badge">{{ banners().length }}</span>
+      </span>
+      <button class="ml-refresh-btn" (click)="loadBanners()" title="Refresh" id="btn-refresh-media">
+        <span class="material-symbols-outlined" [class.ml-spin]="loading()">refresh</span>
+      </button>
+    </div>
+
+    @if (loading()) {
+    <div class="ml-skel-list">
+      <div class="ml-skel-row" *ngFor="let i of [1,2,3,4,5]"></div>
+    </div>
+    } @else if (banners().length === 0) {
+    <div class="ml-empty">
+      <span class="material-symbols-outlined">image_not_supported</span>
+      <p>No assets in library yet.</p>
+    </div>
+    } @else {
+    <div class="ml-asset-list">
+      @for (b of banners(); track b.id) {
+      <div class="ml-asset-row" [class.ml-selected]="selected()?.id === b.id" (click)="selectBanner(b)">
+        <div class="ml-asset-thumb">
+          <img [src]="getBannerImageUrl(b.id)" class="ml-asset-thumb-img" [attr.alt]="b.altText || b.title"
+            (error)="$any($event.target).style.display='none'" />
+        </div>
+        <div class="ml-asset-info">
+          <div class="ml-asset-name">{{ b.title || 'Untitled' }}</div>
+          <div class="ml-asset-meta">
+            <span class="ml-asset-badge" [class.ml-active]="b.isActive !== false">
+              {{ b.isActive !== false ? 'Active' : 'Inactive' }}
+            </span>
+            <span>· Order {{ b.displayOrder ?? '—' }}</span>
+          </div>
+        </div>
+        <button class="ml-row-delete" (click)="deleteBanner(b.id, $event)" title="Delete asset">
+          <span class="material-symbols-outlined">delete</span>
+        </button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- Asset Metadata Panel -->
+  <div class="ml-meta-panel">
+    @if (selected()) {
+    <div class="ml-meta-preview-wrap">
+      <img [src]="getBannerImageUrl(selected()!.id)" class="ml-meta-preview"
+        [attr.alt]="selected()!.altText || selected()!.title" (error)="$any($event.target).style.display='none'" />
+    </div>
+    <div class="ml-meta-body">
+      <div class="ml-meta-section-label">Asset Metadata</div>
+      <div class="ml-meta-filename">{{ selected()!.title || 'Untitled Asset' }}</div>
+
+      <div class="ml-meta-row">
+        <span class="ml-meta-key">Status</span>
+        <span class="ml-asset-badge" [class.ml-active]="selected()!.isActive !== false">
+          {{ selected()!.isActive !== false ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+      <div class="ml-meta-row">
+        <span class="ml-meta-key">Display Order</span>
+        <span class="ml-meta-val">{{ selected()!.displayOrder ?? '—' }}</span>
+      </div>
+      <div class="ml-meta-row">
+        <span class="ml-meta-key">Alt Text</span>
+        <span class="ml-meta-val">{{ selected()!.altText || '—' }}</span>
+      </div>
+      <div class="ml-meta-row">
+        <span class="ml-meta-key">Created</span>
+        <span class="ml-meta-val">{{ formatDate(selected()!.createdAt) }}</span>
+      </div>
+      <div class="ml-meta-row">
+        <span class="ml-meta-key">ID</span>
+        <span class="ml-meta-val ml-mono">{{ selected()!.id }}</span>
+      </div>
+
+      <div class="ml-meta-section-label" style="margin-top:1rem">
+        <span class="material-symbols-outlined" style="font-size:0.9rem;vertical-align:-2px">linked_services</span>
+        Active Placements
+      </div>
+      <div class="ml-placement-item">
+        <span class="material-symbols-outlined" style="font-size:0.9rem;color:#0042b3">image</span>
+        Homepage Hero Placement
+        <span class="material-symbols-outlined"
+          style="font-size:0.8rem;color:#737687;margin-left:auto">open_in_new</span>
+      </div>
+
+      <button class="ml-delete-full-btn" (click)="deleteBanner(selected()!.id, $event)" id="btn-delete-selected">
+        <span class="material-symbols-outlined">delete</span>
+        Remove Asset
+      </button>
+    </div>
+    } @else {
+    <div class="ml-meta-empty">
+      <span class="material-symbols-outlined ml-meta-empty-icon">photo_library</span>
+      <p>Select an asset to view metadata</p>
+    </div>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,137 @@
+<div class="page-content">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-5">
+  <span class="hover:text-primary cursor-pointer">Inventory</span>
+  <span class="material-symbols-outlined text-base">chevron_right</span>
+  <span class="hover:text-primary cursor-pointer">Facilities</span>
+  <span class="material-symbols-outlined text-base">chevron_right</span>
+  <span class="font-semibold text-on-surface">Add/Edit Warehouse</span>
+</nav>
+
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+  <!-- Form Section -->
+  <div class="w-full lg:w-2/3 space-y-5">
+    <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+      <div class="mb-6">
+        <h1 class="text-2xl font-black text-on-surface brand-font tracking-tight">Warehouse Configuration</h1>
+        <p class="text-on-surface-variant mt-1 text-sm leading-relaxed">Define the operational parameters for your storage facility. Required fields are marked with an asterisk (*).</p>
+      </div>
+      <form class="space-y-6">
+        <!-- Basic Information Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Warehouse Name *</label>
+              <span class="material-symbols-outlined text-slate-400 text-base cursor-help" title="Enter a descriptive name for the facility">info</span>
+            </div>
+            <input class="w-full px-3.5 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface placeholder:text-outline-variant font-medium text-sm transition-all" required type="text" value="East-Coast Distribution Hub"/>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[10px] font-bold text-error uppercase tracking-wider">Facility Code *</label>
+              <span class="material-symbols-outlined text-slate-400 text-base cursor-help" title="A unique identifier for internal logistics tracking">fingerprint</span>
+            </div>
+            <input class="w-full px-3.5 py-2.5 bg-error-container/10 border-2 border-error/20 rounded-lg focus:ring-2 focus:ring-error/40 text-error font-medium text-sm transition-all" required type="text" value="WH-04"/>
+            <p class="text-[11px] text-error font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">error</span> This code is already assigned to 'Jersey Depot'
+            </p>
+          </div>
+        </div>
+        <!-- Location & Status Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="md:col-span-2 space-y-1.5">
+            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Operational Location *</label>
+            <div class="relative">
+              <input class="w-full pl-9 pr-3.5 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium text-sm transition-all" placeholder="1248 Logistics Way, Secaucus, NJ" required type="text"/>
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-lg">location_on</span>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Operational Status</label>
+            <select class="w-full px-3.5 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium text-sm transition-all appearance-none">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="maintenance">Under Maintenance</option>
+            </select>
+          </div>
+        </div>
+        <!-- Metrics & Manager Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Storage Capacity (Units)</label>
+            <div class="relative">
+              <input class="w-full px-3.5 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium text-sm transition-all" type="number" value="450000"/>
+              <span class="absolute right-3 top-2.5 text-xs text-on-surface-variant font-bold">m³</span>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Primary Facility Manager</label>
+            <input class="w-full px-3.5 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/40 text-on-surface font-medium text-sm transition-all" placeholder="e.g. Sarah Jenkins" type="text"/>
+          </div>
+        </div>
+        <!-- Form Actions -->
+        <div class="flex items-center justify-end gap-3 pt-4">
+          <button class="px-6 py-2.5 text-sm font-bold text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all" type="button">Cancel</button>
+          <button class="px-8 py-2.5 text-sm font-bold text-white bg-slate-400 rounded-xl cursor-not-allowed shadow-none" disabled type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Auxiliary Information Card -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 shrink-0">
+          <span class="material-symbols-outlined text-xl">history</span>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Last Modified</p>
+          <p class="text-sm font-bold text-on-surface">Oct 24, 2023 · 14:32 PM</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">Audit Trail</p>
+          <p class="text-sm font-bold text-on-surface">Compliance Verified</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Preview / Context Panel -->
+  <div class="w-full lg:w-1/3 space-y-5">
+    <!-- Map Preview Card -->
+    <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+      <div class="h-40 w-full relative">
+        <img class="w-full h-full object-cover grayscale" alt="Facility map view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKNcmKz1LeFadkANgSQL-_BB0z7-nUdPkgDWiwXfon1wsi-LB1XZvJCMtaOm8rPL8Zn8T6Fo-5PQECi5kn8668Uy94L8kFLvhIq2_sQXZkOukgTBxNJ9lngMDy9Akb1B0XHJCaEiPsRQkKyNUij2OkdmpYQbHxijItHRg74-o-Mq5v7CSe5rnuehXlTcqaSmFxpGcIPX64mOkZgOdDkOeGETWR3ewe9Cq_ah-7S_NwyKtVmjxqnNGTvfShRbELsxfFCIs_ZSJ63yHq"/>
+        <div class="absolute inset-0 bg-blue-900/20 mix-blend-overlay"></div>
+        <div class="absolute top-3 left-3 glass-panel px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="text-[9px] font-bold uppercase tracking-widest text-on-surface">Live Coordinates</span>
+        </div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-bold text-base brand-font text-on-surface">Location Verification</h3>
+        <p class="text-sm text-on-surface-variant mt-1.5 leading-relaxed">Positioning data suggests this facility is within the 'North-East Logistics Corridor'. Tax incentives may apply for this region.</p>
+      </div>
+    </div>
+
+    <!-- Legend / Guidance Card -->
+    <div class="bg-secondary-container rounded-xl p-5">
+      <h3 class="font-bold text-xs uppercase tracking-widest text-on-secondary-container mb-3">Ledger Guidelines</h3>
+      <ul class="space-y-3">
+        <li class="flex gap-2.5">
+          <span class="material-symbols-outlined text-primary text-lg shrink-0">rule</span>
+          <p class="text-xs text-on-secondary-container leading-normal">Codes must be alphanumeric and exactly 5 characters to maintain manifest alignment.</p>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="material-symbols-outlined text-primary text-lg shrink-0">monitor_weight</span>
+          <p class="text-xs text-on-secondary-container leading-normal">Capacity metrics are utilized for the 'Real-time Balancing' algorithm in the main dashboard.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>

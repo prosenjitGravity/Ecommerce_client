@@ -1,0 +1,354 @@
+<div class="page-content" (click)="closeMenu()">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="material-symbols-outlined text-primary text-xl">inventory_2</span>
+        <h2 class="text-2xl font-black brand-font text-on-surface tracking-tight">Inventory</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm font-medium">{{ totalCount() }} inventory records across warehouses</p>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-primary-container font-semibold text-sm rounded-xl hover:bg-surface-container-highest transition-colors">
+        <span class="material-symbols-outlined text-lg">ios_share</span>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined animate-spin text-primary text-2xl">progress_activity</span>
+        <span class="text-sm font-medium">Loading inventory...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto pb-24">
+        <table class="w-full min-w-[1000px] text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest w-8"></th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Product</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">SKU</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Warehouse</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Stock</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Available</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Reserved</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Price</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+              <th class="px-5 py-3 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of inventory(); track item.inventoryId) {
+              <!-- Main Row -->
+              <tr class="group hover:bg-surface-container-low/50 transition-colors border-t border-surface-container-low/60 cursor-pointer"
+                  (click)="toggleExpand(item.inventoryId)">
+                <td class="px-5 py-3.5">
+                  <button class="p-0.5 text-on-surface-variant hover:text-on-surface transition-transform"
+                          [class.rotate-90]="expandedRowId() === item.inventoryId">
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+                  </button>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-primary text-lg">laptop_mac</span>
+                    </div>
+                    <div>
+                      <p class="font-bold text-on-surface text-sm">{{ item.productName }}</p>
+                      <p class="text-[11px] text-on-surface-variant">{{ item.brand }} · {{ item.color }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="bg-surface-container px-2 py-0.5 rounded text-xs font-black brand-font">{{ item.sku }}</span>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                    <div>
+                      <p class="text-xs font-medium text-on-surface">{{ item.warehouseName }}</p>
+                      <p class="text-[11px] text-on-surface-variant">{{ item.city }}, {{ item.country }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-black brand-font text-on-surface">{{ item.quantity }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-bold" [class]="isLowStock(item) ? 'text-error' : 'text-primary'">{{ item.availableQuantity }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-bold text-tertiary">{{ item.reservedQuantity }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-right">
+                  <p class="text-sm font-bold text-on-surface">{{ formatPrice(item.sellingPrice) }}</p>
+                  <p class="text-[10px] text-on-surface-variant line-through">{{ formatPrice(item.purchasePrice) }}</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter"
+                        [ngClass]="getStatusBadgeClass(item.productStatus)">
+                    <span class="w-1.5 h-1.5 rounded-full" [ngClass]="getStatusDotClass(item.productStatus)"></span>
+                    {{ item.productStatus }}
+                  </span>
+                </td>
+                <td class="px-5 py-3.5 text-right relative" (click)="$event.stopPropagation()">
+                  <button (click)="toggleMenu(item.inventoryId); $event.stopPropagation()"
+                          class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-lg">more_vert</span>
+                  </button>
+                  @if (openMenuId() === item.inventoryId) {
+                    <div class="absolute right-5 top-full mt-1 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container-high z-50 w-40 py-1.5 animate-in"
+                         (click)="$event.stopPropagation()">
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">visibility</span> View
+                      </a>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">edit</span> Edit
+                      </a>
+                      <div class="my-1 border-t border-surface-container-high"></div>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-error hover:bg-error-container/10 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg">delete</span> Delete
+                      </a>
+                    </div>
+                  }
+                </td>
+              </tr>
+
+              <!-- Expanded Detail Panel -->
+              @if (expandedRowId() === item.inventoryId) {
+                <tr class="bg-surface-container-low/30">
+                  <td colspan="10" class="px-5 py-0">
+                    <div class="py-4 pl-12">
+                      <!-- Stock Level Bar -->
+                      <div class="bg-surface-container-lowest rounded-lg p-3 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">bar_chart</span> Stock Level
+                          </p>
+                          @if (isLowStock(item)) {
+                            <span class="text-[10px] font-bold text-error flex items-center gap-1">
+                              <span class="material-symbols-outlined text-xs">warning</span>
+                              Below reorder level ({{ item.reorderLevel }})
+                            </span>
+                          }
+                        </div>
+                        <div class="flex items-center gap-4">
+                          <div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all"
+                                 [style.width.%]="stockPercent(item)"
+                                 [class]="isLowStock(item) ? 'bg-error' : 'bg-primary'">
+                            </div>
+                          </div>
+                          <span class="text-xs font-bold text-on-surface w-16 text-right">{{ item.availableQuantity }} / {{ item.quantity }}</span>
+                        </div>
+                        <p class="text-[11px] text-on-surface-variant mt-1.5">Last updated · {{ item.lastUpdated | date:'medium' }}</p>
+                      </div>
+
+                      <!-- Spec Grid -->
+                      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-4">
+                        <!-- Processor -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">memory</span> Processor
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">CPU</span>
+                              <span class="font-semibold text-on-surface">{{ item.processorBrand }} {{ item.processorSeries }} {{ item.processorModel }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Generation</span>
+                              <span class="font-semibold text-on-surface">{{ item.processorGeneration }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Cores / Threads</span>
+                              <span class="font-semibold text-on-surface">{{ item.processorCores }}C / {{ item.processorThreads }}T</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Clock</span>
+                              <span class="font-semibold text-on-surface">{{ item.processorBaseClockGhz }}–{{ item.processorMaxClockGhz }} GHz</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Memory & Storage -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">sd_storage</span> Memory & Storage
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">RAM</span>
+                              <span class="font-semibold text-on-surface">{{ item.ramSizeGb }}GB {{ item.ramType }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">RAM Speed</span>
+                              <span class="font-semibold text-on-surface">{{ item.ramSpeedMhz }} MHz</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Storage</span>
+                              <span class="font-semibold text-on-surface">{{ item.storageCapacityGb }}GB {{ item.storageType }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Interface</span>
+                              <span class="font-semibold text-on-surface">{{ item.storageInterface }}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- GPU & Display -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">monitor</span> Display & GPU
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Display</span>
+                              <span class="font-semibold text-on-surface">{{ item.displaySizeInch }}" {{ item.displayResolution }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Panel</span>
+                              <span class="font-semibold text-on-surface">{{ item.displayPanelType }} {{ item.displayRefreshRateHz }}Hz</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">GPU</span>
+                              <span class="font-semibold text-on-surface">{{ item.gpuBrand }} {{ item.gpuSeries }} {{ item.gpuModel }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">VRAM</span>
+                              <span class="font-semibold text-on-surface">{{ item.gpuVramGb > 0 ? item.gpuVramGb + 'GB' : 'Shared' }}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Warehouse Info -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">warehouse</span> Warehouse
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Code</span>
+                              <span class="font-semibold text-on-surface">{{ item.warehouseCode }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Manager</span>
+                              <span class="font-semibold text-on-surface">{{ item.managerName }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Status</span>
+                              <span class="inline-flex items-center gap-1 font-semibold text-on-surface">
+                                <span class="w-1.5 h-1.5 rounded-full" [ngClass]="getWarehouseStatusDot(item.warehouseStatus)"></span>
+                                {{ item.warehouseStatus }}
+                              </span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Capacity</span>
+                              <span class="font-semibold text-on-surface">{{ capacityPercent(item) }}%</span>
+                            </div>
+                          </div>
+                          <!-- Capacity bar -->
+                          <div class="mt-2 h-1 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-primary"
+                                 [style.width.%]="capacityPercent(item)">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Extra details row -->
+                      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Category</span>
+                          <p class="text-sm font-bold text-on-surface mt-0.5">{{ item.laptopCategoryName }}</p>
+                          <p class="text-[11px] text-on-surface-variant">{{ item.masterCategoryName }}</p>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Serial Number</span>
+                          <p class="text-sm font-bold text-on-surface mt-0.5">{{ item.serialNumber }}</p>
+                          <p class="text-[11px] text-on-surface-variant">{{ item.operatingSystem }}</p>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Battery</span>
+                          <p class="text-sm font-bold text-on-surface mt-0.5">{{ item.batteryCapacityWh }} Wh</p>
+                          <p class="text-[11px] text-on-surface-variant">~{{ item.batteryBackupHours }}h backup</p>
+                        </div>
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Connectivity</span>
+                          <p class="text-sm font-bold text-on-surface mt-0.5">{{ item.wifiVersion }}</p>
+                          <p class="text-[11px] text-on-surface-variant">BT {{ item.bluetoothVersion }} · {{ item.ports }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      @if (inventory().length === 0 && !loading()) {
+        <div class="flex flex-col items-center justify-center py-16 text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl mb-3 text-outline-variant">inventory_2</span>
+          <p class="text-sm font-semibold">No inventory records found</p>
+          <p class="text-xs mt-1">Inventory will appear here when products are assigned to warehouses.</p>
+        </div>
+      }
+
+      <!-- Pagination Footer -->
+      @if (inventory().length > 0) {
+        <div class="px-5 py-3 bg-surface-container-low/30 flex items-center justify-between border-t border-surface-container-low/60">
+          <p class="text-xs font-medium text-on-surface-variant">
+            Showing <span class="text-on-surface font-bold">{{ rangeStart() }}–{{ rangeEnd() }}</span> of {{ totalCount() }} records
+          </p>
+          <div class="flex items-center gap-1">
+            <!-- Prev -->
+            <button (click)="prevPage(); $event.stopPropagation()"
+                    [disabled]="currentPage() === 1"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
+                    [class]="currentPage() === 1
+                      ? 'text-outline-variant cursor-not-allowed'
+                      : 'hover:bg-surface-container-high text-on-surface-variant'">
+              <span class="material-symbols-outlined text-base">chevron_left</span>
+            </button>
+
+            <!-- Page Numbers -->
+            @for (p of visiblePages(); track $index) {
+              @if (p === -1) {
+                <span class="w-7 h-7 flex items-center justify-center text-on-surface-variant text-xs">…</span>
+              } @else {
+                <button (click)="goToPage(p); $event.stopPropagation()"
+                        class="w-7 h-7 rounded-lg font-bold text-xs transition-colors"
+                        [class]="p === currentPage()
+                          ? 'bg-primary text-on-primary shadow-sm'
+                          : 'hover:bg-surface-container-high text-on-surface-variant'">
+                  {{ p }}
+                </button>
+              }
+            }
+
+            <!-- Next -->
+            <button (click)="nextPage(); $event.stopPropagation()"
+                    [disabled]="currentPage() === totalPages()"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
+                    [class]="currentPage() === totalPages()
+                      ? 'text-outline-variant cursor-not-allowed'
+                      : 'hover:bg-surface-container-high text-on-surface-variant'">
+              <span class="material-symbols-outlined text-base">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

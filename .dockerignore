@@ -1,0 +1,48 @@
+# Node modules (always ignore - will be installed inside container)
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist
+build
+.tmp
+.out
+
+# Angular cache
+.angular
+
+# Environment files (optional - depends on your setup)
+.env
+.env.*
+
+# IDE / Editor files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git files
+.git
+.gitignore
+
+# Docker files (optional)
+Dockerfile
+docker-compose.yml
+docker-compose.yaml
+
+# Logs
+logs
+*.log
+
+# Test / coverage
+coverage
+*.spec.ts
+
+# Misc
+README.md
+*.md

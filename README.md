@@ -1,0 +1,64 @@
+# E-commerce App
+
+This project is the frontend for the E-Commerce Warehouse Management and Inventory system. It was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+
+## Tech Stack
+
+- **Framework**: [Angular 21](https://angular.dev/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Testing**: [Vitest](https://vitest.dev/)
+- **Real-time**: [Socket.IO](https://socket.io/)
+
+## Development Server
+
+To start a local development server, run:
+
+```bash
+npm start
+# or
+ng serve
+```
+
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## Code Scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+## Building
+
+To build the project for production, run:
+
+```bash
+npm run build
+# or
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running Unit Tests
+
+To execute unit tests with the Vitest test runner, use the following command:
+
+```bash
+npm test
+# or
+ng test
+```
+
+*(Note: End-to-end testing is not configured by default. You can add frameworks like Cypress or Playwright depending on your needs).*
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,153 @@
+<!-- CMS Shell: sidebar + scrollable main -->
+<div class="cms-shell">
+  <aside class="cms-sidebar">
+    <div class="cms-brand">
+      <div class="cms-brand-icon">
+        <span class="material-symbols-outlined">auto_awesome</span>
+      </div>
+      <div>
+        <div class="cms-brand-name">Admin Console</div>
+        <div class="cms-brand-tag">System Manager</div>
+      </div>
+    </div>
+
+    <nav class="cms-nav" aria-label="CMS Navigation">
+      <a routerLink="/cms/admin/dashboard" routerLinkActive="cms-active" class="cms-link" id="nav-dashboard">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/cms/admin/products" routerLinkActive="cms-active" class="cms-link" id="nav-inventory">
+        <span class="material-symbols-outlined">inventory_2</span>
+        <span>Inventory</span>
+      </a>
+      <a routerLink="/cms/admin/campaigns" routerLinkActive="cms-active" class="cms-link" id="nav-campaigns">
+        <span class="material-symbols-outlined">campaign</span>
+        <span>Campaigns</span>
+      </a>
+      <a routerLink="/cms/admin/media" routerLinkActive="cms-active" class="cms-link" id="nav-media">
+        <span class="material-symbols-outlined">analytics</span>
+        <span>Analytics</span>
+      </a>
+    </nav>
+
+    <div class="cms-sidebar-bottom">
+      <div class="cms-nav-divider"></div>
+      <a class="cms-link" href="#" id="nav-settings">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Settings</span>
+      </a>
+      <a routerLink="/shop" class="cms-shop-link" id="nav-view-shop">
+        <span class="material-symbols-outlined">open_in_new</span>
+        View Shop
+      </a>
+    </div>
+  </aside>
+
+  <div class="cms-main">
+    <header class="cms-topbar">
+      <div class="cms-topbar-breadcrumb">
+        <span class="material-symbols-outlined cms-topbar-icon">corporate_fare</span>
+        The Precision Curator
+      </div>
+      <div class="cms-topbar-right">
+        <div class="cms-search-wrap">
+          <span class="material-symbols-outlined">search</span>
+          <input
+            type="text"
+            placeholder="Search campaigns, assets..."
+            class="cms-search"
+            id="cms-global-search"
+          />
+        </div>
+        <button
+          class="cms-icon-btn cms-notification-trigger"
+          id="btn-notifications"
+          title="Notifications"
+          type="button"
+          (click)="notifications.togglePanel()"
+        >
+          <span class="material-symbols-outlined">notifications</span>
+          @if (notifications.unreadCount() > 0) {
+            <span class="cms-notification-badge">{{ notifications.unreadCount() }}</span>
+          }
+        </button>
+        <div class="cms-avatar" title="Admin User">A</div>
+      </div>
+    </header>
+
+    @if (notifications.panelOpen()) {
+      <aside class="cms-notification-panel" aria-label="Realtime notifications">
+        <div class="cms-notification-panel-header">
+          <div>
+            <h3>Realtime Notifications</h3>
+            <p>
+              Kafka consumer status:
+              <span
+                class="cms-connection-state"
+                [class.cms-connection-state--live]="notifications.connectionState() === 'connected'"
+              >
+                {{ notifications.connectionState() }}
+              </span>
+            </p>
+          </div>
+          <button class="cms-panel-close" type="button" (click)="notifications.togglePanel()">Close</button>
+        </div>
+
+        @if (notifications.notifications().length === 0) {
+          <div class="cms-notification-empty">
+            Waiting for Kafka events from the CMS backend.
+          </div>
+        } @else {
+          <div class="cms-notification-list">
+            @for (notification of notifications.notifications(); track notification.id) {
+              <article class="cms-notification-item" [class.cms-notification-item--read]="notifications.isRead(notification.id)">
+                <div class="cms-notification-meta">
+                  <strong>{{ notification.title }}</strong>
+                  <span>{{ formatTimestamp(notification.createdAt) }}</span>
+                </div>
+                <p>{{ notification.message }}</p>
+                <div class="cms-notification-tags">
+                  <span>{{ notification.source.topic }}</span>
+                  <span>#{{ notification.payload.productId }}</span>
+                  <span>{{ notification.payload.name }}</span>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </aside>
+    }
+
+    <div class="cms-page" [class.cms-page--loading]="routeLoader.isNavigating()">
+      @if (routeLoader.isNavigating()) {
+        <div class="cms-page-loading" aria-live="polite" role="status">
+          <div class="cms-page-loading-bar">
+            <div class="cms-page-loading-fill" [style.width.%]="routeLoader.progress()"></div>
+          </div>
+          <div class="cms-page-skeleton">
+            <div class="cms-skel-row cms-skel-title"></div>
+            <div class="cms-skel-row cms-skel-sub"></div>
+            <div class="cms-skel-cards">
+              <div class="cms-skel-card"></div>
+              <div class="cms-skel-card"></div>
+              <div class="cms-skel-card"></div>
+              <div class="cms-skel-card"></div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <router-outlet></router-outlet>
+    </div>
+
+    <footer class="cms-footer">
+      <span>© 2024 The Precision Curator. Engineered for Performance.</span>
+      <div class="cms-footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </footer>
+  </div>
+</div>

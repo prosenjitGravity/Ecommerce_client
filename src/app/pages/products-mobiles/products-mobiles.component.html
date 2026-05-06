@@ -1,0 +1,338 @@
+<div class="page-content" (click)="closeMenu()">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="material-symbols-outlined text-primary text-xl">smartphone</span>
+        <h2 class="text-2xl font-black brand-font text-on-surface tracking-tight">Mobiles</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm font-medium">{{ totalCount() }} devices across warehouses</p>
+    </div>
+    <button class="flex items-center gap-2 px-4 py-2 bg-gradient-to-br from-primary to-primary-dim text-on-primary font-bold text-sm rounded-xl shadow-md active:scale-95 transition-transform shrink-0">
+      <span class="material-symbols-outlined text-lg">add</span>
+      Add Mobile
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined animate-spin text-primary text-2xl">progress_activity</span>
+        <span class="text-sm font-medium">Loading mobiles...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto pb-24">
+        <table class="w-full min-w-[1000px] text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest w-8"></th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Device</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Display</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Performance</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Camera</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Battery</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Total Qty</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Available</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Price</th>
+              <th class="px-5 py-3 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mobile of mobiles(); track mobile.id) {
+              <tr class="group hover:bg-surface-container-low/50 transition-colors border-t border-surface-container-low/60 cursor-pointer"
+                  (click)="toggleExpand(mobile.id)">
+                <td class="px-5 py-3.5">
+                  <button class="p-0.5 text-on-surface-variant hover:text-on-surface transition-transform"
+                          [class.rotate-90]="expandedRowId() === mobile.id">
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+                  </button>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-primary text-lg">smartphone</span>
+                    </div>
+                    <div>
+                      <p class="font-bold text-on-surface text-sm">{{ mobile.name || (mobile.brand + ' ' + mobile.chipset) }}</p>
+                      <p class="text-[11px] text-on-surface-variant">{{ mobile.brand }} · {{ mobile.color }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="text-xs font-medium text-on-surface">{{ mobile.sizeInch }}" {{ mobile.displayType }}</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ mobile.refreshRate }}Hz · {{ mobile.brightnessNits }} nits</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="text-xs font-medium text-on-surface">{{ mobile.chipset }}</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ mobile.ramGb }}GB {{ mobile.ramType }} · {{ mobile.storageGb }}GB</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="text-xs font-medium text-on-surface">{{ mobile.rearMainMp }}MP Main</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ mobile.frontMp }}MP Front{{ mobile.ois ? ' · OIS' : '' }}</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="text-xs font-medium text-on-surface">{{ mobile.capacityMah }} mAh</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ mobile.chargingWired }} wired</p>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-black brand-font text-on-surface">{{ mobile.totalQuantity ?? '—' }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-bold text-primary">{{ mobile.totalAvailableQuantity ?? '—' }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-right">
+                  <p class="text-sm font-bold text-on-surface">{{ formatPrice(mobile.price) }}</p>
+                </td>
+                <td class="px-5 py-3.5 text-right relative" (click)="$event.stopPropagation()">
+                  <button (click)="toggleMenu(mobile.id); $event.stopPropagation()"
+                          class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-lg">more_vert</span>
+                  </button>
+                  @if (openMenuId() === mobile.id) {
+                    <div class="absolute right-5 top-full mt-1 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container-high z-50 w-40 py-1.5 animate-in"
+                         (click)="$event.stopPropagation()">
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">visibility</span> View
+                      </a>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">edit</span> Edit
+                      </a>
+                      <div class="my-1 border-t border-surface-container-high"></div>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-error hover:bg-error-container/10 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg">delete</span> Delete
+                      </a>
+                    </div>
+                  }
+                </td>
+              </tr>
+
+              <!-- Expanded Detail Panel -->
+              @if (expandedRowId() === mobile.id) {
+                <tr class="bg-surface-container-low/30">
+                  <td colspan="10" class="px-5 py-0">
+                    <div class="py-4 pl-12">
+                      <!-- Spec Grid -->
+                      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-4">
+                        <!-- Platform -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">memory</span> Platform
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">OS</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.os }} {{ mobile.osVersion }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">CPU</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.cpu }} ({{ mobile.cpuCores }} cores)</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">GPU</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.gpu }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Process</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.processNode }}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Display -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">phone_android</span> Display
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Resolution</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.resolution }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">PPI</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.ppi }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">HDR</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.hdr }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Protection</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.protection }}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Camera -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">photo_camera</span> Camera
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Ultrawide</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.rearUltrawideMp }}MP</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Telephoto</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.rearTelephotoMp }}MP</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Video</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.videoMax }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Stabilization</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.stabilization }}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Connectivity -->
+                        <div class="bg-surface-container-lowest rounded-lg p-3">
+                          <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">wifi</span> Connectivity
+                          </p>
+                          <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">5G</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.network5g ? 'Yes' : 'No' }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Wi-Fi</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.wifi }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">Bluetooth</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.bluetooth }}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                              <span class="text-on-surface-variant">USB</span>
+                              <span class="font-semibold text-on-surface">{{ mobile.usbType }}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Warehouse Distribution -->
+                      @if (mobile.warehouses && mobile.warehouses.length > 0) {
+                        <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">
+                          <span class="material-symbols-outlined text-xs align-middle mr-1">warehouse</span>
+                          Warehouse Distribution ({{ mobile.warehouses.length }} locations)
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          @for (wh of mobile.warehouses; track wh.inventoryId) {
+                            <div class="bg-surface-container-lowest rounded-lg p-3 flex flex-col gap-1.5">
+                              <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                  <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                                  <span class="text-xs font-bold text-on-surface">{{ wh.warehouseName }}</span>
+                                </div>
+                              </div>
+                              <p class="text-[11px] text-on-surface-variant">{{ wh.warehouseLocation }}</p>
+                              <div class="flex items-center gap-4 mt-1">
+                                <div class="flex flex-col">
+                                  <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Total</span>
+                                  <span class="text-sm font-black brand-font">{{ wh.quantity }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                  <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Available</span>
+                                  <span class="text-sm font-bold text-primary">{{ wh.availableQuantity }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                  <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Reserved</span>
+                                  <span class="text-sm font-bold text-tertiary">{{ wh.reservedQuantity }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                  <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Reorder</span>
+                                  <span class="text-sm font-medium text-on-surface-variant">{{ wh.reorderLevel }}</span>
+                                </div>
+                              </div>
+                              <!-- Capacity bar -->
+                              <div class="mt-1 h-1 bg-surface-container rounded-full overflow-hidden">
+                                <div class="h-full rounded-full"
+                                     [style.width.%]="wh.quantity > 0 ? (wh.availableQuantity / wh.quantity * 100) : 0"
+                                     [class]="wh.availableQuantity <= wh.reorderLevel ? 'bg-error' : 'bg-primary'">
+                                </div>
+                              </div>
+                              @if (wh.availableQuantity <= wh.reorderLevel) {
+                                <p class="text-[10px] font-bold text-error flex items-center gap-1">
+                                  <span class="material-symbols-outlined text-xs">warning</span>
+                                  Below reorder level
+                                </p>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      @if (mobiles().length === 0 && !loading()) {
+        <div class="flex flex-col items-center justify-center py-16 text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl mb-3 text-outline-variant">smartphone</span>
+          <p class="text-sm font-semibold">No mobiles found</p>
+          <p class="text-xs mt-1">Add your first mobile product to get started.</p>
+        </div>
+      }
+
+      <!-- Pagination Footer -->
+      @if (mobiles().length > 0) {
+        <div class="px-5 py-3 bg-surface-container-low/30 flex items-center justify-between border-t border-surface-container-low/60">
+          <p class="text-xs font-medium text-on-surface-variant">
+            Showing <span class="text-on-surface font-bold">{{ rangeStart() }}–{{ rangeEnd() }}</span> of {{ totalCount() }} devices
+          </p>
+          <div class="flex items-center gap-1">
+            <!-- Prev -->
+            <button (click)="prevPage(); $event.stopPropagation()"
+                    [disabled]="currentPage() === 1"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
+                    [class]="currentPage() === 1
+                      ? 'text-outline-variant cursor-not-allowed'
+                      : 'hover:bg-surface-container-high text-on-surface-variant'">
+              <span class="material-symbols-outlined text-base">chevron_left</span>
+            </button>
+
+            <!-- Page Numbers -->
+            @for (p of visiblePages(); track $index) {
+              @if (p === -1) {
+                <span class="w-7 h-7 flex items-center justify-center text-on-surface-variant text-xs">…</span>
+              } @else {
+                <button (click)="goToPage(p); $event.stopPropagation()"
+                        class="w-7 h-7 rounded-lg font-bold text-xs transition-colors"
+                        [class]="p === currentPage()
+                          ? 'bg-primary text-on-primary shadow-sm'
+                          : 'hover:bg-surface-container-high text-on-surface-variant'">
+                  {{ p }}
+                </button>
+              }
+            }
+
+            <!-- Next -->
+            <button (click)="nextPage(); $event.stopPropagation()"
+                    [disabled]="currentPage() === totalPages()"
+                    class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
+                    [class]="currentPage() === totalPages()
+                      ? 'text-outline-variant cursor-not-allowed'
+                      : 'hover:bg-surface-container-high text-on-surface-variant'">
+              <span class="material-symbols-outlined text-base">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

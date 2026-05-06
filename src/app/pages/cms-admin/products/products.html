@@ -1,0 +1,111 @@
+<div class="flex justify-between items-center mb-8">
+  <div>
+    <h2 class="text-3xl font-black tracking-tight text-on-surface">Inventory Management</h2>
+    <p class="text-on-surface-variant mt-2 text-sm">Manage products, pricing, and stock allocations.</p>
+  </div>
+  <button class="flex items-center gap-2 py-3 px-6 bg-primary text-on-primary rounded-xl font-semibold shadow-sm hover:opacity-90 transition-opacity">
+    <span class="material-symbols-outlined text-sm">add</span>
+    Add Product
+  </button>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10">
+  <div class="px-6 py-5 border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-low">
+    <div class="relative w-72">
+      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined text-sm">search</span>
+      <input type="text" placeholder="Search by name, SKU..." class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 transition-all font-body">
+    </div>
+    <button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2 text-sm font-semibold">
+      <span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+    </button>
+  </div>
+  
+  <div class="overflow-x-auto min-h-[500px]">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-surface-container-highest text-xs font-label uppercase tracking-widest text-on-surface-variant">
+        <tr>
+          <th class="px-6 py-4 font-semibold w-1/3">Product Details</th>
+          <th class="px-6 py-4 font-semibold text-center mt-0">Stock Allocation (Available / Reserved)</th>
+          <th class="px-6 py-4 font-semibold text-center mt-0">Pricing</th>
+          <th class="px-6 py-4 font-semibold text-center mt-0">Status</th>
+          <th class="px-6 py-4 font-semibold text-right mt-0">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        @for (item of inventory(); track item.inventoryId) {
+        <tr class="hover:bg-surface-container-low transition-colors group cursor-pointer bg-surface-container-lowest">
+          <td class="px-6 py-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container">
+                <img [src]="getImageForSku(item.sku)" class="w-full h-full object-cover mix-blend-multiply">
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="font-bold text-on-surface text-sm">{{ item.productName }}</div>
+                <div class="text-xs text-on-surface-variant">{{ item.brand }} {{ item.model }}</div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-[10px] font-mono bg-surface-variant text-on-surface px-2 py-0.5 rounded-md uppercase">SKU: {{ item.sku }}</span>
+                  <span class="flex items-center gap-1 text-[10px] font-medium text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[10px]">location_on</span> {{ item.warehouseCode || 'HQ' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4 text-center">
+            <div class="flex flex-col items-center">
+              <span class="text-sm font-bold text-on-surface">{{ item.quantity }}</span>
+              <span class="text-[10px] text-on-surface-variant mt-0.5 font-medium" [class.text-error]="item.availableQuantity <= item.reorderLevel">
+                {{ item.availableQuantity }} Available • {{ item.reservedQuantity }} Reserved
+              </span>
+              <div class="w-full max-w-[120px] h-1.5 bg-surface-variant rounded-full mt-2 overflow-hidden flex">
+                <div class="h-full bg-blue-500" [style.width.%]="availablePercent(item)"></div>
+                <div class="h-full bg-orange-400" [style.width.%]="reservedPercent(item)"></div>
+              </div>
+            </div>
+          </td>
+          <td class="px-6 py-4 text-center">
+            <div class="flex flex-col items-center gap-0.5">
+              <span class="font-bold text-sm text-primary">{{ formatPrice(item.sellingPrice) }}</span>
+              @if (item.purchasePrice > item.sellingPrice) {
+                <span class="text-[10px] text-outline line-through">{{ formatPrice(item.purchasePrice) }}</span>
+              }
+            </div>
+          </td>
+          <td class="px-6 py-4 text-center">
+            @if (item.availableQuantity <= item.reorderLevel) {
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-orange-700 bg-orange-50 px-2 py-1 rounded-md border border-orange-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                LOW STOCK
+              </span>
+            } @else {
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-md border border-green-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                AVAILABLE
+              </span>
+            }
+          </td>
+          <td class="px-6 py-4 text-right">
+            <button class="p-1 rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-lg">more_vert</span>
+            </button>
+          </td>
+        </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="px-6 py-12 text-center text-on-surface-variant">
+              No inventory items found.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="px-6 py-4 border-t border-outline-variant/10 flex justify-between items-center text-xs text-on-surface-variant bg-surface-container-low font-medium uppercase tracking-widest">
+    <div>Showing {{ rangeStart() }} - {{ rangeEnd() }} of {{ totalCount() }} Items</div>
+    <div class="flex gap-2">
+      <button class="px-2 hover:text-primary disabled:opacity-50" [disabled]="currentPage() === 1" (click)="prevPage()">PREV</button>
+      <button class="px-2 hover:text-primary disabled:opacity-50" [disabled]="currentPage() === totalPages()" (click)="nextPage()">NEXT</button>
+    </div>
+  </div>
+</div>

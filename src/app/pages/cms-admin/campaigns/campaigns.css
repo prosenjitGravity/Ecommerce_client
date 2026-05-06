@@ -1,0 +1,551 @@
+/* ── Header ── */
+.cp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.cp-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #191b24;
+  margin: 0;
+}
+
+.cp-sub {
+  color: #434655;
+  font-size: 0.82rem;
+  margin: 0.25rem 0 0;
+}
+
+.cp-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #15803d;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.cp-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: cpPulse 2s infinite;
+}
+
+/* ── Stats ── */
+.cp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .cp-stats { grid-template-columns: 1fr; }
+}
+
+.cp-stat-card {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cp-stat-icon {
+  font-size: 1.6rem !important;
+  opacity: 0.85;
+}
+
+.cp-stat-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cp-stat-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+.stat-blue  { background: #dbe1ff; color: #0042b3; }
+.stat-orange { background: #ffdcbd; color: #8a5100; }
+.stat-green  { background: #dcfce7; color: #15803d; }
+
+/* ── Alerts ── */
+.cp-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cp-alert .material-symbols-outlined { font-size: 1rem; }
+.cp-alert-success { background: #dcfce7; color: #15803d; }
+.cp-alert-error   { background: #fef2f2; color: #be123c; }
+
+/* ── Main Grid ── */
+.cp-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .cp-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Panel ── */
+.cp-panel {
+  background: #ffffff;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(25, 27, 36, 0.05);
+}
+
+.cp-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.125rem 1.5rem;
+  border-bottom: 1px solid #e7e7f3;
+}
+
+.cp-panel-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #191b24;
+  margin: 0;
+  flex: 1;
+}
+
+.cp-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0042b3;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.15s;
+}
+
+.cp-link-btn:hover { opacity: 0.7; }
+.cp-link-btn .material-symbols-outlined { font-size: 0.95rem; }
+
+/* ── Banner List ── */
+.cp-loading {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cp-skeleton {
+  height: 64px;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #f2f3ff 25%, #e7e7f3 50%, #f2f3ff 75%);
+  background-size: 200% 100%;
+  animation: cpShimmer 1.4s infinite;
+}
+
+.cp-empty {
+  padding: 3rem;
+  text-align: center;
+  color: #737687;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cp-empty-icon { font-size: 2.5rem !important; color: #c3c6d8; }
+.cp-empty p { font-size: 0.85rem; font-weight: 700; color: #434655; margin: 0; }
+
+.cp-banner-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cp-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  border-bottom: 1px solid #f2f3ff;
+  transition: background 0.12s;
+}
+
+.cp-banner-row:last-child { border-bottom: none; }
+.cp-banner-row:hover { background: #f2f3ff; }
+
+.cp-banner-img-wrap {
+  width: 56px;
+  height: 40px;
+  border-radius: 0.375rem;
+  background: #e7e7f3;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cp-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cp-banner-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-banner-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #191b24;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  color: #737687;
+  margin-top: 0.2rem;
+}
+
+.cp-sep { color: #c3c6d8; }
+
+.cp-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #be123c;
+}
+
+.cp-badge.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.cp-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.cp-icon-action {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #737687;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+
+.cp-icon-action .material-symbols-outlined { font-size: 1.05rem; }
+
+.cp-icon-action:hover { background: #e7e7f3; color: #0042b3; }
+.cp-icon-action.cp-delete:hover { background: #fef2f2; color: #be123c; }
+
+/* ── Upload Panel ── */
+.cp-upload-panel {
+  padding: 0;
+}
+
+.cp-upload-panel .cp-panel-header {
+  border-bottom: 1px solid #e7e7f3;
+}
+
+/* Dropzone */
+.cp-dropzone {
+  position: relative;
+  margin: 1.25rem 1.5rem;
+  border: 2px dashed #c3c6d8;
+  border-radius: 0.75rem;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  background: #f2f3ff;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cp-dropzone:hover,
+.cp-dropzone-over {
+  border-color: #0042b3;
+  background: #dbe1ff;
+}
+
+.cp-dropzone-filled {
+  border-style: solid;
+  border-color: #0042b3;
+}
+
+.cp-drop-icon {
+  font-size: 2.25rem !important;
+  color: #0042b3;
+}
+
+.cp-drop-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #434655;
+  margin: 0;
+}
+
+.cp-browse { color: #0042b3; text-decoration: underline; }
+
+.cp-drop-hint {
+  font-size: 0.68rem;
+  color: #737687;
+  margin: 0;
+}
+
+.cp-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cp-preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: rgba(25, 27, 36, 0.55);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.cp-preview-overlay .material-symbols-outlined { font-size: 1.4rem; }
+.cp-dropzone:hover .cp-preview-overlay { opacity: 1; }
+
+.cp-hidden-input { display: none; }
+
+/* Fields */
+.cp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cp-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #434655;
+}
+
+.cp-req { color: #e53e3e; }
+
+.cp-input {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid #e1e1ee;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  color: #191b24;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cp-input:focus {
+  border-color: #0042b3;
+  box-shadow: 0 0 0 3px rgba(0, 66, 179, 0.1);
+}
+
+.cp-input::placeholder { color: #c3c6d8; }
+
+.cp-row-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+  padding: 0 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cp-row-fields .cp-field-group {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* Toggle */
+.cp-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.cp-toggle {
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  border: none;
+  background: #c3c6d8;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.cp-toggle-on { background: #0042b3; }
+
+.cp-toggle-knob {
+  position: absolute;
+  top: 0.175rem;
+  left: 0.175rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.cp-toggle-on .cp-toggle-knob { left: calc(100% - 1.225rem); }
+
+.cp-toggle-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #434655;
+}
+
+/* Upload Button */
+.cp-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: calc(100% - 3rem);
+  margin: 0 1.5rem 1.25rem;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, #0042b3, #0057e7);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(0, 66, 179, 0.25);
+}
+
+.cp-upload-btn .material-symbols-outlined { font-size: 1.05rem; }
+.cp-upload-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.cp-upload-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cp-spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: cpSpin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* Tip Box */
+.cp-tip-box {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 1.5rem 1.5rem;
+  padding: 0.875rem;
+  background: #f2f3ff;
+  border-radius: 0.5rem;
+  border-left: 3px solid #0042b3;
+}
+
+.cp-tip-icon {
+  font-size: 1rem !important;
+  color: #0042b3;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cp-tip-text {
+  font-size: 0.72rem;
+  color: #434655;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Keyframes ── */
+@keyframes cpPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes cpSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cpShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.cp-spin {
+  animation: cpSpin 0.7s linear infinite;
+}

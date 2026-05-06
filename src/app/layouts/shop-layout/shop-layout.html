@@ -1,0 +1,53 @@
+<!-- Shop wrapper: natural scroll via browser, no overflow restriction -->
+<div class="shop-shell">
+
+  <!-- ── Top Nav ── -->
+  <nav class="shop-nav" aria-label="Primary Navigation">
+    <div class="shop-nav-left">
+      <a routerLink="/shop" class="shop-brand" id="nav-brand">
+        STOREFRONT
+      </a>
+      <div class="shop-nav-links">
+        <a routerLink="/shop" routerLinkActive="shop-nav-active" [routerLinkActiveOptions]="{exact:true}" class="shop-nav-link" id="nav-shop">Shop</a>
+        <a href="#" class="shop-nav-link" id="nav-categories">Categories</a>
+        <a href="#" class="shop-nav-link" id="nav-deals">Deals</a>
+        <a href="#" class="shop-nav-link" id="nav-arrivals">New Arrivals</a>
+      </div>
+    </div>
+    <div class="shop-nav-right">
+      <div class="shop-search-wrap">
+        <span class="material-symbols-outlined shop-search-icon">search</span>
+        <input type="text" placeholder="Search precision products..." class="shop-search-input" id="shop-search" />
+      </div>
+      <button class="shop-icon-btn" id="btn-account" title="Account">
+        <span class="material-symbols-outlined">person</span>
+      </button>
+      <button class="shop-icon-btn" id="btn-cart" title="Cart">
+        <span class="material-symbols-outlined">shopping_bag</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Page Content ── -->
+  <main class="shop-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="shop-footer">
+    <div class="shop-footer-brand">
+      <div class="shop-footer-logo">STOREFRONT</div>
+      <p class="shop-footer-tagline">Curating high-performance retail experiences with architectural intent.</p>
+    </div>
+    <div class="shop-footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Contact Support</a>
+    </div>
+    <div class="shop-footer-copy">
+      <span>© 2024 The Precision Curator. Engineered for Performance.</span>
+      <a routerLink="/cms/admin" class="shop-footer-admin">Admin ↗</a>
+    </div>
+  </footer>
+</div>

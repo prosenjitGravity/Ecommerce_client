@@ -1,0 +1,197 @@
+<div class="page-content" (click)="closeMenu()">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="material-symbols-outlined text-primary text-xl">laptop_mac</span>
+        <h2 class="text-2xl font-black brand-font text-on-surface tracking-tight">Laptops</h2>
+      </div>
+      <p class="text-on-surface-variant text-sm font-medium">{{ totalCount() }} products across warehouses</p>
+    </div>
+    <button class="flex items-center gap-2 px-4 py-2 bg-gradient-to-br from-primary to-primary-dim text-on-primary font-bold text-sm rounded-xl shadow-md active:scale-95 transition-transform shrink-0">
+      <span class="material-symbols-outlined text-lg">add</span>
+      Add Laptop
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined animate-spin text-primary text-2xl">progress_activity</span>
+        <span class="text-sm font-medium">Loading laptops...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto pb-24">
+        <table class="w-full min-w-[1000px] text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest w-8"></th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Product</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">SKU</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Specs</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Category</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Total Qty</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Available</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right">Price</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+              <th class="px-5 py-3 w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (laptop of laptops(); track laptop.id) {
+              <!-- Main Row -->
+              <tr class="group hover:bg-surface-container-low/50 transition-colors border-t border-surface-container-low/60 cursor-pointer"
+                  (click)="toggleExpand(laptop.id)">
+                <td class="px-5 py-3.5">
+                  <button class="p-0.5 text-on-surface-variant hover:text-on-surface transition-transform"
+                          [class.rotate-90]="expandedRowId() === laptop.id">
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+                  </button>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-primary text-lg">laptop_mac</span>
+                    </div>
+                    <div>
+                      <p class="font-bold text-on-surface text-sm">{{ laptop.name }}</p>
+                      <p class="text-[11px] text-on-surface-variant">{{ laptop.brand }} · {{ laptop.color }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="bg-surface-container px-2 py-0.5 rounded text-xs font-black brand-font">{{ laptop.sku }}</span>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="text-xs font-medium text-on-surface">{{ laptop.processorBrand }} {{ laptop.processorSeries }} {{ laptop.processorModel }}</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ laptop.ramSizeGb }}GB · {{ laptop.storageCapacityGb }}GB {{ laptop.storageType }} · {{ laptop.displaySizeInch }}"</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="text-xs font-semibold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full">{{ laptop.categoryName }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-black brand-font text-on-surface">{{ laptop.totalQuantity }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-center">
+                  <span class="text-sm font-bold text-primary">{{ laptop.totalAvailableQuantity }}</span>
+                </td>
+                <td class="px-5 py-3.5 text-right">
+                  <p class="text-sm font-bold text-on-surface">₹{{ laptop.sellingPrice | number:'1.0-0' }}</p>
+                  <p class="text-[10px] text-on-surface-variant line-through">₹{{ laptop.purchasePrice | number:'1.0-0' }}</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter"
+                        [ngClass]="getStatusBadge(laptop.status)">
+                    <span class="w-1.5 h-1.5 rounded-full" [ngClass]="getStatusDot(laptop.status)"></span>
+                    {{ laptop.status }}
+                  </span>
+                </td>
+                <td class="px-5 py-3.5 text-right relative" (click)="$event.stopPropagation()">
+                  <button (click)="toggleMenu(laptop.id); $event.stopPropagation()"
+                          class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-lg">more_vert</span>
+                  </button>
+                  @if (openMenuId() === laptop.id) {
+                    <div class="absolute right-5 top-full mt-1 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container-high z-50 w-40 py-1.5 animate-in"
+                         (click)="$event.stopPropagation()">
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">visibility</span> View
+                      </a>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">edit</span> Edit
+                      </a>
+                      <div class="my-1 border-t border-surface-container-high"></div>
+                      <a class="flex items-center gap-2.5 px-4 py-2 text-sm text-error hover:bg-error-container/10 transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg">delete</span> Delete
+                      </a>
+                    </div>
+                  }
+                </td>
+              </tr>
+
+              <!-- Expanded Warehouse Breakdown -->
+              @if (expandedRowId() === laptop.id && laptop.warehouses && laptop.warehouses.length > 0) {
+                <tr class="bg-surface-container-low/30">
+                  <td colspan="10" class="px-5 py-0">
+                    <div class="py-3 pl-12">
+                      <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">
+                        <span class="material-symbols-outlined text-xs align-middle mr-1">warehouse</span>
+                        Warehouse Distribution ({{ laptop.warehouses.length }} locations)
+                      </p>
+                      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        @for (wh of laptop.warehouses; track wh.inventoryId) {
+                          <div class="bg-surface-container-lowest rounded-lg p-3 flex flex-col gap-1.5">
+                            <div class="flex items-center justify-between">
+                              <div class="flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                                <span class="text-xs font-bold text-on-surface">{{ wh.warehouseName }}</span>
+                              </div>
+                            </div>
+                            <p class="text-[11px] text-on-surface-variant">{{ wh.warehouseLocation }}</p>
+                            <div class="flex items-center gap-4 mt-1">
+                              <div class="flex flex-col">
+                                <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Total</span>
+                                <span class="text-sm font-black brand-font">{{ wh.quantity }}</span>
+                              </div>
+                              <div class="flex flex-col">
+                                <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Available</span>
+                                <span class="text-sm font-bold text-primary">{{ wh.availableQuantity }}</span>
+                              </div>
+                              <div class="flex flex-col">
+                                <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Reserved</span>
+                                <span class="text-sm font-bold text-tertiary">{{ wh.reservedQuantity }}</span>
+                              </div>
+                              <div class="flex flex-col">
+                                <span class="text-[9px] text-on-surface-variant uppercase tracking-wider">Reorder</span>
+                                <span class="text-sm font-medium text-on-surface-variant">{{ wh.reorderLevel }}</span>
+                              </div>
+                            </div>
+                            <!-- Capacity bar -->
+                            <div class="mt-1 h-1 bg-surface-container rounded-full overflow-hidden">
+                              <div class="h-full rounded-full"
+                                   [style.width.%]="wh.quantity > 0 ? (wh.availableQuantity / wh.quantity * 100) : 0"
+                                   [class]="wh.availableQuantity <= wh.reorderLevel ? 'bg-error' : 'bg-primary'">
+                              </div>
+                            </div>
+                            @if (wh.availableQuantity <= wh.reorderLevel) {
+                              <p class="text-[10px] font-bold text-error flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">warning</span>
+                                Below reorder level
+                              </p>
+                            }
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      @if (laptops().length === 0 && !loading()) {
+        <div class="flex flex-col items-center justify-center py-16 text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl mb-3 text-outline-variant">laptop_mac</span>
+          <p class="text-sm font-semibold">No laptops found</p>
+          <p class="text-xs mt-1">Add your first laptop product to get started.</p>
+        </div>
+      }
+
+      <!-- Footer -->
+      @if (laptops().length > 0) {
+        <div class="px-5 py-3 bg-surface-container-low/30 flex items-center justify-between border-t border-surface-container-low/60">
+          <p class="text-xs font-medium text-on-surface-variant">Showing <span class="text-on-surface font-bold">{{ laptops().length }}</span> of {{ totalCount() }} products</p>
+        </div>
+      }
+    </div>
+  }
+</div>

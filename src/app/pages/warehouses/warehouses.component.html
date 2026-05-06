@@ -1,0 +1,166 @@
+<div class="page-content" (click)="closeMenu()">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl font-black brand-font text-on-surface tracking-tight">All Warehouses</h2>
+      <p class="text-on-surface-variant mt-0.5 text-sm font-medium">
+        {{ totalCount() }} facilities across the global network
+      </p>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <button routerLink="/warehouse-form" class="flex items-center gap-2 px-4 py-2 bg-gradient-to-br from-primary to-primary-dim text-on-primary font-bold text-sm rounded-xl shadow-md active:scale-95 transition-transform">
+        <span class="material-symbols-outlined text-lg">add</span>
+        Add Warehouse
+      </button>
+    </div>
+  </div>
+
+  <!-- Status Filter Chips -->
+  <div class="flex flex-wrap items-center gap-2 mb-5">
+    <button (click)="filterByStatus('all')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all"
+            [class]="statusFilter() === 'all' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'">
+      All ({{ totalCount() }})
+    </button>
+    <button (click)="filterByStatus('active')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all"
+            [class]="statusFilter() === 'active' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'">
+      Active ({{ activeCount() }})
+    </button>
+    <button (click)="filterByStatus('maintenance')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all"
+            [class]="statusFilter() === 'maintenance' ? 'bg-tertiary text-on-tertiary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'">
+      Maintenance ({{ maintenanceCount() }})
+    </button>
+    <button (click)="filterByStatus('inactive')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all"
+            [class]="statusFilter() === 'inactive' ? 'bg-error text-on-error shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'">
+      Inactive ({{ inactiveCount() }})
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div class="flex items-center gap-3 text-on-surface-variant">
+        <span class="material-symbols-outlined animate-spin text-primary text-2xl">progress_activity</span>
+        <span class="text-sm font-medium">Loading warehouses...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto pb-24">
+        <table class="w-full min-w-[800px] text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Code</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Facility</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Location</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Manager</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest w-40">Capacity</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Status</th>
+              <th class="px-5 py-3 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-right w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (wh of warehouses(); track wh.id) {
+              <tr class="group hover:bg-surface-container-low/50 transition-colors border-t border-surface-container-low/60"
+                  [class.opacity-50]="wh.status === 'inactive'">
+                <td class="px-5 py-3.5">
+                  <span class="bg-surface-container px-2 py-0.5 rounded text-xs font-black brand-font">{{ wh.code }}</span>
+                </td>
+                <td class="px-5 py-3.5">
+                  <p class="font-bold text-on-surface text-sm">{{ wh.name }}</p>
+                  <p class="text-[11px] text-on-surface-variant">{{ wh.description }}</p>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                    <span class="text-sm font-medium">{{ wh.city }}</span>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="h-6 w-6 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+                      <span class="text-[9px] font-bold text-on-secondary-container">{{ wh.managerName.split(' ').map(n => n[0]).join('') }}</span>
+                    </div>
+                    <span class="text-sm font-medium text-on-surface">{{ wh.managerName }}</span>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                      <div class="h-full bg-primary rounded-full" [style.width.%]="wh.capacity ? (wh.capacityUsage / wh.capacity * 100) : 0"></div>
+                    </div>
+                    <span class="text-xs font-bold text-on-surface w-7">{{ wh.capacity ? (wh.capacityUsage / wh.capacity * 100 | number:'1.0-0') : 0 }}%</span>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter"
+                        [ngClass]="getStatusBadgeClass(wh.status)">
+                    <span class="w-1.5 h-1.5 rounded-full" [ngClass]="getStatusColor(wh.status)"></span>
+                    {{ wh.status }}
+                  </span>
+                </td>
+                <td class="px-5 py-3.5 text-right relative">
+                  <!-- Triple-dot menu -->
+                  <button (click)="toggleMenu(wh.id); $event.stopPropagation()"
+                          class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-lg">more_vert</span>
+                  </button>
+                  <!-- Dropdown -->
+                  @if (openMenuId() === wh.id) {
+                    <div class="absolute right-5 top-full mt-1 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container-high z-50 w-44 py-1.5 animate-in"
+                         (click)="$event.stopPropagation()">
+                      <a routerLink="/warehouse-details"
+                         class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">visibility</span>
+                        View Details
+                      </a>
+                      <a routerLink="/warehouse-form"
+                         class="flex items-center gap-2.5 px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-lg text-on-surface-variant">edit</span>
+                        Edit
+                      </a>
+                      <div class="my-1 border-t border-surface-container-high"></div>
+                      <button (click)="deleteWarehouse(wh.id)"
+                              class="flex items-center gap-2.5 px-4 py-2 text-sm text-error hover:bg-error-container/10 transition-colors w-full text-left">
+                        <span class="material-symbols-outlined text-lg">delete</span>
+                        Delete
+                      </button>
+                    </div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      @if (warehouses().length === 0 && !loading()) {
+        <div class="flex flex-col items-center justify-center py-16 text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl mb-3 text-outline-variant">warehouse</span>
+          <p class="text-sm font-semibold">No warehouses found</p>
+          <p class="text-xs mt-1">Try adjusting your filters or add a new warehouse.</p>
+        </div>
+      }
+
+      <!-- Footer -->
+      @if (warehouses().length > 0) {
+        <div class="px-5 py-3 bg-surface-container-low/30 flex items-center justify-between border-t border-surface-container-low/60">
+          <p class="text-xs font-medium text-on-surface-variant">
+            Showing <span class="text-on-surface font-bold">{{ warehouses().length }}</span> of {{ totalCount() }} facilities
+          </p>
+          <div class="flex items-center gap-1.5">
+            <button class="w-7 h-7 rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+            <button class="w-7 h-7 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-bold text-xs transition-colors">2</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

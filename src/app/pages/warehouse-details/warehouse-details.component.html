@@ -1,0 +1,193 @@
+<div class="page-content">
+<!-- Breadcrumbs and Actions -->
+<div class="flex flex-col md:flex-row justify-between md:items-end mb-6 gap-4">
+  <div>
+    <button routerLink="/inventory" class="flex items-center gap-1.5 text-primary font-semibold text-sm hover:gap-2.5 transition-all mb-1.5">
+      <span class="material-symbols-outlined text-sm">arrow_back</span>
+      Back to List
+    </button>
+    <h1 class="text-2xl font-extrabold text-on-surface font-headline tracking-tight">Main Distribution WH-04</h1>
+    <p class="text-on-surface-variant flex items-center gap-1.5 mt-0.5 text-sm">
+      <span class="material-symbols-outlined text-base">location_on</span>
+      1250 Logistics Way, Chicago Industrial District
+    </p>
+  </div>
+  <div class="flex gap-3 shrink-0">
+    <button class="px-5 py-2 bg-surface-container-lowest text-on-surface font-bold text-sm rounded-lg shadow-sm flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+      <span class="material-symbols-outlined text-lg">edit</span>
+      Edit Warehouse
+    </button>
+    <button class="px-5 py-2 bg-primary-gradient text-on-primary font-bold text-sm rounded-lg shadow-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-lg">download</span>
+      Export Manifest
+    </button>
+  </div>
+</div>
+
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-5">
+  <!-- Main Info Card -->
+  <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+    <h3 class="text-[10px] font-semibold uppercase tracking-[0.1em] text-on-surface-variant mb-5 flex items-center gap-2">
+      <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+      Operational Core
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-8">
+      <div>
+        <p class="text-xs text-on-surface-variant mb-0.5 font-medium">Warehouse Name</p>
+        <p class="text-lg font-bold text-on-surface font-headline">Main Distribution WH-04</p>
+      </div>
+      <div>
+        <p class="text-xs text-on-surface-variant mb-0.5 font-medium">Internal Asset Code</p>
+        <p class="text-lg font-bold text-on-surface font-headline">#ORD-99-ALPHA</p>
+      </div>
+      <div>
+        <p class="text-xs text-on-surface-variant mb-0.5 font-medium">Facility Manager</p>
+        <div class="flex items-center gap-2.5">
+          <div class="h-7 w-7 rounded-full bg-secondary-container flex items-center justify-center">
+            <span class="text-[10px] font-bold text-on-secondary-container">RH</span>
+          </div>
+          <p class="text-sm font-semibold text-on-surface">Robert Harrison</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs text-on-surface-variant mb-0.5 font-medium">Operational Status</p>
+        <div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-surface-container-high rounded-full w-fit">
+          <span class="h-2 w-2 rounded-full bg-green-500"></span>
+          <span class="text-xs font-bold text-on-surface">Active</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-surface-container-high">
+      <div class="flex justify-between items-end mb-3">
+        <div>
+          <h3 class="text-base font-bold text-on-surface font-headline">Storage Capacity Usage</h3>
+          <p class="text-xs text-on-surface-variant">Real-time volumetric tracking</p>
+        </div>
+        <p class="text-2xl font-black text-primary font-headline">78.4%</p>
+      </div>
+      <div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+        <div class="h-full bg-primary-gradient rounded-full" style="width: 78.4%"></div>
+      </div>
+      <div class="flex justify-between mt-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">
+        <span>0 sq. ft.</span>
+        <span>45,000 / 60,000 sq. ft.</span>
+        <span>60,000 sq. ft.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side Widget Stack -->
+  <div class="col-span-12 lg:col-span-4 space-y-5">
+    <!-- Audit Section -->
+    <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+      <h3 class="text-[10px] font-semibold uppercase tracking-[0.1em] text-on-surface-variant mb-4">Ledger Audit</h3>
+      <div class="space-y-4">
+        <div class="flex gap-3">
+          <div class="h-9 w-9 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-surface-variant text-lg">history</span>
+          </div>
+          <div>
+            <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-0.5">Created At</p>
+            <p class="text-sm font-semibold text-on-surface">Oct 12, 2023 • 09:14 AM</p>
+            <p class="text-[11px] text-on-surface-variant">by System Orchestrator</p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <div class="h-9 w-9 rounded-lg bg-surface-container-low flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-on-surface-variant text-lg">update</span>
+          </div>
+          <div>
+            <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-0.5">Last Updated</p>
+            <p class="text-sm font-semibold text-on-surface">Today • 02:30 PM</p>
+            <p class="text-[11px] text-on-surface-variant">by Sarah Jenkins (Admin)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Location Visual Widget -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden group">
+      <div class="h-36 bg-surface-container-high relative">
+        <img alt="Warehouse location map" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9RHtSW87xTGDdq9V6orhX8dZau0Y3FQW5bLm72T2ZbBlT2viE3SGGfaEH3dpcF6hkKbjMlo3wBsvxp4xHzITt4p8igkSR5P7MAIfhx_-yI3nJJFmaqK_u10PjfTC5099Z8RUPywf9TjBBPFb1iPM_RB7IC01-IFFq0OELry2tBCPvg3ubibAH_UjuDSc_mfw-LrM50Q30oMrmJ0rXr332cUeWs0wo4bFcPYNebQtNwBtRQ1O7TK7fA2QPt7LR4YX2seDAiBetBKKi"/>
+        <div class="absolute inset-0 bg-primary/10"></div>
+        <div class="absolute bottom-3 left-3 right-3 glass-panel p-2.5 rounded-lg flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-bold text-on-surface uppercase">Coordinates</p>
+            <p class="text-xs font-medium text-on-surface">41.8781° N, 87.6298° W</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-xl">explore</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Quick View -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm">
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-0.5">Active Staff</p>
+        <p class="text-xl font-black text-on-surface font-headline">42</p>
+      </div>
+      <div class="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm">
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase mb-0.5">Docks Open</p>
+        <p class="text-xl font-black text-on-surface font-headline">08/12</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Full Width - Advanced Inventory Insights -->
+  <div class="col-span-12 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+    <div class="flex justify-between items-center mb-5">
+      <div>
+        <h3 class="text-xl font-black text-on-surface font-headline">Inventory Distribution</h3>
+        <p class="text-sm text-on-surface-variant">Breakdown of asset categories currently on-site</p>
+      </div>
+      <button class="text-primary font-bold text-sm hover:underline flex items-center gap-1">
+        View Full Report
+        <span class="material-symbols-outlined text-sm">open_in_new</span>
+      </button>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+      <div class="flex-1 space-y-3 w-full">
+        <div class="flex justify-between items-center text-sm">
+          <span class="font-medium text-on-surface flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-primary"></span>
+            High-Velocity Goods
+          </span>
+          <span class="font-bold text-sm">12,403 units</span>
+        </div>
+        <div class="w-full h-2 bg-surface-container-high rounded-full">
+          <div class="h-full bg-primary rounded-full" style="width: 45%"></div>
+        </div>
+        <div class="flex justify-between items-center text-sm">
+          <span class="font-medium text-on-surface flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-secondary"></span>
+            Standard Stock
+          </span>
+          <span class="font-bold text-sm">28,912 units</span>
+        </div>
+        <div class="w-full h-2 bg-surface-container-high rounded-full">
+          <div class="h-full bg-secondary rounded-full" style="width: 65%"></div>
+        </div>
+        <div class="flex justify-between items-center text-sm">
+          <span class="font-medium text-on-surface flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-tertiary"></span>
+            Long-term Storage
+          </span>
+          <span class="font-bold text-sm">3,685 units</span>
+        </div>
+        <div class="w-full h-2 bg-surface-container-high rounded-full">
+          <div class="h-full bg-tertiary rounded-full" style="width: 20%"></div>
+        </div>
+      </div>
+      <div class="lg:w-1/3 w-full p-5 bg-surface-container-low rounded-xl border-l-4 border-primary">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+          <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Predictive Insight</p>
+        </div>
+        <p class="text-sm text-on-surface font-medium italic leading-relaxed">"Current intake velocity suggests WH-04 will reach 95% capacity within 14 business days. Recommend re-routing inbound shipments for ORD-ALPHA cluster."</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
